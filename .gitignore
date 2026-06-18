@@ -6,6 +6,7 @@ DOCS/public/
 node_modules/
 DOCS/node_modules/
 DOCS/.vite/
+DOCS/.vercel/
 
 # bun
 bun.lockb
@@ -20,6 +21,7 @@ bun.lockb
 *.tsbuildinfo
 coverage/
 *.lcov
+.claude
 
 # OS
 .DS_Store

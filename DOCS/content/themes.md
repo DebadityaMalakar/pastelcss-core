@@ -1,7 +1,7 @@
 # Themes
 
 PastelCSS ships seven themes derived from the VIBGYOR rainbow spectrum, each tuned to a soft pastel palette.  
-All text/background contrast pairs meet **WCAG AA (≥ 4.5 : 1)**.
+All text/background contrast pairs meet **WCAG AA (≥ 4.5 : 1)** in both light and dark modes.
 
 ---
 
@@ -18,7 +18,7 @@ All text/background contrast pairs meet **WCAG AA (≥ 4.5 : 1)**.
 <div class="pastel-theme--green">…</div>
 ```
 
-Themes override the CSS custom properties defined in `:root`, so switching is instant and requires no page reload.
+Themes override the CSS custom properties in `:root`, so switching is instant and requires no page reload.
 
 ---
 
@@ -26,7 +26,7 @@ Themes override the CSS custom properties defined in `:root`, so switching is in
 
 ### Violet (default)
 
-Primary `#C9B1FF` · Text `#2D1054` · Background `#FAF7FF`
+Primary `#C8A8FD` · Text `#1F0648` · Background `#FAF7FF`
 
 ```html
 <html data-pastel-theme="violet">
@@ -34,7 +34,7 @@ Primary `#C9B1FF` · Text `#2D1054` · Background `#FAF7FF`
 
 ### Indigo
 
-Primary `#B0B7FF` · Text `#0E1254` · Background `#F5F6FF`
+Primary `#9DAEFF` · Text `#060C4A` · Background `#F3F5FF`
 
 ```html
 <html data-pastel-theme="indigo">
@@ -42,7 +42,7 @@ Primary `#B0B7FF` · Text `#0E1254` · Background `#F5F6FF`
 
 ### Blue
 
-Primary `#A8D8EA` · Text `#023240` · Background `#F0F9FF`
+Primary `#89B8FA` · Text `#031838` · Background `#EEF6FF`
 
 ```html
 <html data-pastel-theme="blue">
@@ -50,7 +50,7 @@ Primary `#A8D8EA` · Text `#023240` · Background `#F0F9FF`
 
 ### Green
 
-Primary `#B5EAD7` · Text `#02342A` · Background `#F0FFF8`
+Primary `#79D9AD` · Text `#022214` · Background `#EDFFF8`
 
 ```html
 <html data-pastel-theme="green">
@@ -58,7 +58,7 @@ Primary `#B5EAD7` · Text `#02342A` · Background `#F0FFF8`
 
 ### Yellow
 
-Primary `#FFF3A3` · Text `#3B2F00` · Background `#FFFFF0`
+Primary `#F7D87A` · Text `#301C00` · Background `#FFFCF0`
 
 ```html
 <html data-pastel-theme="yellow">
@@ -66,7 +66,7 @@ Primary `#FFF3A3` · Text `#3B2F00` · Background `#FFFFF0`
 
 ### Orange
 
-Primary `#FFCBA4` · Text `#4A1A00` · Background `#FFF9F3`
+Primary `#F9AA78` · Text `#340A00` · Background `#FFF8F2`
 
 ```html
 <html data-pastel-theme="orange">
@@ -74,10 +74,23 @@ Primary `#FFCBA4` · Text `#4A1A00` · Background `#FFF9F3`
 
 ### Red
 
-Primary `#FFB3C6` · Text `#4A0019` · Background `#FFF0F4`
+Primary `#F58BA8` · Text `#2E000E` · Background `#FFF0F3`
 
 ```html
 <html data-pastel-theme="red">
+```
+
+---
+
+## Dark mode
+
+Add `data-pastel-mode="dark"` alongside the theme attribute:
+
+```html
+<html data-pastel-theme="violet" data-pastel-mode="dark">
+
+<!-- Class form -->
+<div class="pastel-theme--blue pastel-mode--dark">…</div>
 ```
 
 ---
@@ -88,12 +101,13 @@ Primary `#FFB3C6` · Text `#4A0019` · Background `#FFF0F4`
 
 ```js
 document.documentElement.dataset.pastelTheme = 'orange'
+document.documentElement.dataset.pastelMode  = 'dark'
 ```
 
 ### With the JS API
 
 ```ts
-import PastelCSS from 'pastelcss/shim'
+import PastelCSS from '@pastelcss/core/shim'
 PastelCSS.setTheme('green')
 
 // Scope to a specific element
@@ -115,7 +129,7 @@ Add `data-pastel-theme-toggle` to any button — the JS shim handles the rest:
 ```
 
 The JS layer sets `aria-pressed="true"` on the active theme button automatically.  
-Use `data-pastel-theme-target="<selector>"` to scope which element receives the theme instead of `<html>`.
+Use `data-pastel-theme-target="<selector>"` to scope which element receives the theme.
 
 ---
 
@@ -124,13 +138,13 @@ Use `data-pastel-theme-target="<selector>"` to scope which element receives the 
 Override any token between `@use` calls:
 
 ```scss
-@use 'pastelcss/src/scss/variables' with (
-  $color-primary:   #d4b8e0,
-  $color-bg:        #fdf8ff,
-  $color-text:      #2a1040,
+@use '@pastelcss/core/src/scss/variables' with (
+  $color-primary:    #d4b8e0,
+  $color-background: #fdf8ff,
+  $color-text:       #2a1040,
 );
 
-@use 'pastelcss/src/scss/pastel';
+@use '@pastelcss/core/src/scss/pastel';
 ```
 
 Or override at runtime with CSS custom properties:
@@ -139,7 +153,7 @@ Or override at runtime with CSS custom properties:
 :root {
   --pastel-primary:      #d4b8e0;
   --pastel-primary-dark: #9a5fb5;
-  --pastel-bg:           #fdf8ff;
+  --pastel-background:   #fdf8ff;
   --pastel-text:         #2a1040;
 }
 ```
@@ -148,24 +162,51 @@ Or override at runtime with CSS custom properties:
 
 ## CSS custom property reference
 
+### Brand
+
 | Property | Purpose |
 |---|---|
 | `--pastel-primary` | Main brand / interactive colour |
 | `--pastel-primary-dark` | Hover / pressed state |
 | `--pastel-secondary` | Supporting accent |
 | `--pastel-secondary-dark` | Secondary hover |
-| `--pastel-success` | Positive / confirmation |
-| `--pastel-warning` | Caution |
-| `--pastel-danger` | Destructive / error |
-| `--pastel-info` | Informational |
-| `--pastel-bg` | Page background |
+| `--pastel-tertiary` | Third accent / callout colour |
+| `--pastel-tertiary-dark` | Tertiary hover |
+
+### Surface
+
+| Property | Purpose |
+|---|---|
+| `--pastel-background` | Page background |
 | `--pastel-surface` | Card / panel background |
 | `--pastel-surface-raised` | Elevated surface (dropdown, modal) |
 | `--pastel-text` | Body text |
-| `--pastel-text-muted` | Secondary text |
-| `--pastel-text-on-primary` | Text placed on primary-coloured backgrounds |
-| `--pastel-border` | Default border colour |
-| `--pastel-border-focus` | Focus ring colour |
-| `--pastel-radius-sm/md/lg/full` | Border radius scale |
-| `--pastel-shadow-sm/md/focus` | Box shadow scale |
-| `--pastel-transition-fast/base` | Transition timing |
+| `--pastel-foreground` | Text placed on coloured / primary backgrounds |
+| `--pastel-muted` | Secondary / subdued text |
+| `--pastel-inverse` | Background for dark inverse sections |
+
+### State
+
+| Property | Purpose |
+|---|---|
+| `--pastel-success` | Positive / confirmation |
+| `--pastel-warning` | Caution |
+| `--pastel-failure` | Destructive / error |
+| `--pastel-info` | Informational |
+
+### Special
+
+| Property | Purpose |
+|---|---|
+| `--pastel-gradient` | `linear-gradient(135deg, primary, secondary)` |
+| `--pastel-gradient-reverse` | Reversed gradient |
+| `--pastel-header-height` | Sidebar sticky offset (default `3.5rem`) |
+
+### Border, radius, shadow, motion
+
+| Property | Values |
+|---|---|
+| `--pastel-border` / `--pastel-border-focus` | Border colours |
+| `--pastel-radius-xs/sm/md/lg/xl/full` | 3px → 9999px |
+| `--pastel-shadow-xs/sm/md/lg` / `--pastel-shadow-focus` | Box shadow scale |
+| `--pastel-transition-fast/base/slow` | 120ms / 200ms / 320ms |

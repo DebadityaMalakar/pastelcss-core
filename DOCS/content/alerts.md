@@ -24,13 +24,13 @@ Alerts communicate messages to the user — status updates, confirmations, warni
 | `pastel__alert--info` | Informational | `role="status"` |
 | `pastel__alert--success` | Positive / confirmation | `role="status"` |
 | `pastel__alert--warning` | Caution | `role="status"` |
-| `pastel__alert--danger` | Error / destructive | `role="alert"` |
+| `pastel__alert--failure` | Error / destructive | `role="alert"` |
 
 ```html
 <div class="pastel__alert pastel__alert--info"    role="status" aria-live="polite">Info</div>
 <div class="pastel__alert pastel__alert--success" role="status" aria-live="polite">Success</div>
 <div class="pastel__alert pastel__alert--warning" role="status" aria-live="polite">Warning</div>
-<div class="pastel__alert pastel__alert--danger"  role="alert"  aria-live="assertive">Error</div>
+<div class="pastel__alert pastel__alert--failure" role="alert"  aria-live="assertive">Error</div>
 ```
 
 ---
@@ -75,7 +75,7 @@ Add a dismiss button with `data-pastel-dismiss`. The JS layer handles the animat
 ```
 
 ```ts
-import { alert } from 'pastelcss'
+import { alert } from '@pastelcss/core'
 alert.init()
 ```
 
@@ -98,10 +98,10 @@ Set `data-pastel-autodismiss` to a duration in milliseconds:
 
 ## Banner variant
 
-A full-width alert with no border radius — suitable for page-level notices:
+Full-width, no border radius — suitable for page-level notices:
 
 ```html
-<div class="pastel__alert pastel__alert--danger pastel__alert--banner"
+<div class="pastel__alert pastel__alert--failure pastel__alert--banner"
      role="alert"
      aria-live="assertive">
   Site maintenance scheduled for 02:00 UTC.
@@ -124,10 +124,10 @@ A full-width alert with no border radius — suitable for page-level notices:
 
 ## Dynamically injecting alerts
 
-When you inject an alert into the DOM after page load, the live region announces it automatically — **no JS call needed** for static content. For a richer API:
+When you inject an alert into the DOM after page load, the live region announces it automatically. For a richer API:
 
 ```ts
-import { alert } from 'pastelcss'
+import { alert } from '@pastelcss/core'
 
 // Wire a newly inserted dismissible alert
 alert.init(newAlertElement.parentElement)
@@ -143,7 +143,7 @@ alert.init(newAlertElement.parentElement)
 | `role` | `"status"` | Non-urgent messages (success, info) |
 | `aria-live` | `"assertive"` | Paired with `role="alert"` |
 | `aria-live` | `"polite"` | Paired with `role="status"` |
-| `aria-atomic` | `"true"` | Read the whole alert when updated, not just the changed part |
+| `aria-atomic` | `"true"` | Read the whole alert on update, not just the changed part |
 | `aria-label` on dismiss | `"Dismiss alert"` | Required — the × character has no accessible name |
 
 > Do **not** use `role="alert"` for every alert. Reserve it for genuine errors. Overusing `assertive` live regions is disruptive for screen reader users.
@@ -158,9 +158,9 @@ alert.init(newAlertElement.parentElement)
 | `pastel__alert--info` | Info variant |
 | `pastel__alert--success` | Success variant |
 | `pastel__alert--warning` | Warning variant |
-| `pastel__alert--danger` | Danger variant |
+| `pastel__alert--failure` | Failure / error variant |
 | `pastel__alert--banner` | Full-width, no radius |
-| `pastel__alert--outline` | Border-only, transparent bg |
+| `pastel__alert--outline` | Border-only, transparent background |
 | `pastel__alert--dismissing` | Added by JS during dismiss animation |
 | `pastel__alert__icon` | Leading icon slot |
 | `pastel__alert__body` | Text container |
@@ -173,14 +173,14 @@ alert.init(newAlertElement.parentElement)
 ## JS API
 
 ```ts
-import { alert } from 'pastelcss'
+import { alert } from '@pastelcss/core'
 
 alert.init()                  // wire all dismissible alerts on page
 alert.init(container)         // wire within a container
 alert.destroy()               // remove all listeners
 
 // Manually dismiss a specific element
-import { dismiss } from 'pastelcss/components/alert'
+import { dismiss } from '@pastelcss/core/components/alert'
 dismiss(document.querySelector('.pastel__alert'), {
   onDismiss: (el) => console.log('removed', el),
 })

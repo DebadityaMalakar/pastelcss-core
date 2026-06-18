@@ -25,35 +25,42 @@ A pastel-palette CSS framework with WCAG AA accessibility, 7 VIBGYOR themes (lig
 
 ## Installation
 
-> **Pre-release:** PastelCSS will not be published to npm or a CDN until v1.0.0 (stable). For now, use the framework directly from source.
-
-**Clone and build**
+> **Pre-release:** `@pastelcss/core` will not be published to npm until v1.0.0 stable. Install directly from GitHub in the meantime.
 
 ```bash
-git clone https://github.com/DebadityaMalakar/pastelcss-core
-cd pastelcss
-bun install
-bun run build        # compiles to dist/
+bun add github:DebadityaMalakar/pastelcss-core
 ```
 
-Then link the built CSS into your project:
-
-```html
-<link rel="stylesheet" href="path/to/pastelcss/dist/pastel.css">
-<script src="path/to/pastelcss/dist/pastel.shim.js"></script>
-```
-
-Or import from your bundler entry after linking the package locally:
-
-```bash
-# Link for local development
-bun link                    # run inside the cloned pastelcss-core/
-bun link @pastelcss/core    # run inside your project
-```
+Once installed the package exports work exactly as they will on npm:
 
 ```ts
 import '@pastelcss/core/css'
-import { accordion, alert } from '@pastelcss/core'
+import { accordion, alert, button } from '@pastelcss/core'
+```
+
+```html
+<!-- CSS only -->
+<link rel="stylesheet" href="node_modules/@pastelcss/core/dist/pastel.css">
+<script src="node_modules/@pastelcss/core/dist/pastel.shim.js"></script>
+```
+
+**SCSS source (token overrides)**
+
+```scss
+@use '@pastelcss/core/src/scss/variables' with (
+  $color-primary:    #c8a8fd,
+  $color-background: #faf7ff,
+);
+@use '@pastelcss/core/src/scss/pastel';
+```
+
+**Build from source instead**
+
+```bash
+git clone https://github.com/DebadityaMalakar/pastelcss-core
+cd pastelcss-core
+bun install && bun run build
+# then bun link / copy dist/ into your project
 ```
 
 ---
@@ -160,12 +167,12 @@ PastelCSS.setTheme('blue', document.querySelector('#sidebar'))
 ### Custom theme via SCSS
 
 ```scss
-@use 'pastelcss/src/scss/variables' with (
+@use '@pastelcss/core/src/scss/variables' with (
   $color-primary:    #c8a8fd,
   $color-background: #faf7ff,
   $color-text:       #1f0648,
 );
-@use 'pastelcss/src/scss/pastel';
+@use '@pastelcss/core/src/scss/pastel';
 ```
 
 ### Override at runtime
@@ -660,7 +667,7 @@ Requires [Bun](https://bun.sh).
 
 ```bash
 git clone https://github.com/DebadityaMalakar/pastelcss-core
-cd pastelcss
+cd pastelcss-core
 bun install
 
 bun run build          # compile once → dist/
@@ -668,7 +675,8 @@ bun run build:watch    # watch mode
 
 # Docs site (SolidJS + Vite)
 bun run docs:dev       # http://localhost:5173
-bun run docs:build     # production
+bun run docs:build     # production build
+bun run docs:deploy    # build + deploy to Vercel
 ```
 
 **Output**

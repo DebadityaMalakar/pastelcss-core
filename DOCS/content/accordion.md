@@ -74,7 +74,7 @@ Add `data-pastel-accordion` to the container. Each item needs:
          role="region"
          aria-labelledby="acc2-trigger"
          hidden>
-      Run <code>bun add pastelcss</code> or <code>npm install pastelcss</code>.
+      Run <code>bun add github:DebadityaMalakar/pastelcss-core</code>.
     </div>
   </div>
 
@@ -82,7 +82,7 @@ Add `data-pastel-accordion` to the container. Each item needs:
 ```
 
 ```ts
-import { accordion } from 'pastelcss'
+import { accordion } from '@pastelcss/core'
 accordion.init()
 ```
 
@@ -148,10 +148,7 @@ accordion.init()
 
 ```html
 <button class="pastel__accordion__trigger" aria-expanded="false" aria-controls="panel-id">
-  <span class="pastel__accordion__icon" aria-hidden="true">
-    <!-- any inline SVG or icon font character -->
-    ⚙
-  </span>
+  <span class="pastel__accordion__icon" aria-hidden="true">⚙</span>
   Settings
 </button>
 ```
@@ -175,10 +172,10 @@ accordion.init()
 ## JS API
 
 ```ts
-import { accordion } from 'pastelcss'
+import { accordion } from '@pastelcss/core'
 
-accordion.init()                     // init all [data-pastel-accordion] on page
-accordion.init(document.querySelector('#faq'))  // init within a container
-accordion.destroy()                  // remove all listeners
-accordion.destroy(myContainer)       // remove listeners within a container
+accordion.init()                                        // init all [data-pastel-accordion] on page
+accordion.init(document.querySelector('#faq'))          // init within a container
+accordion.destroy()                                     // remove all listeners
+accordion.destroy(document.querySelector('#faq'))       // remove listeners within a container
 ```

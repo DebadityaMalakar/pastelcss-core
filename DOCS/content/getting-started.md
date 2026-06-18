@@ -7,16 +7,10 @@ It ships SCSS source, compiled CSS, and a progressive-enhancement JS layer — u
 
 ## Installation
 
+> `@pastelcss/core` is in pre-release and will be published to npm at v1.0.0 stable. Install from GitHub in the meantime — the package exports are identical to what npm will ship.
+
 ```bash
-# via bun
-bun add pastelcss
-
-# via npm
-npm install pastelcss
-
-# via CDN (no build step)
-<link rel="stylesheet" href="https://unpkg.com/pastelcss/dist/pastel.css">
-<script src="https://unpkg.com/pastelcss/dist/pastel.shim.js"></script>
+bun add github:DebadityaMalakar/pastelcss-core
 ```
 
 ---
@@ -26,20 +20,20 @@ npm install pastelcss
 ### CSS only (recommended starting point)
 
 ```html
-<link rel="stylesheet" href="node_modules/pastelcss/dist/pastel.css">
+<link rel="stylesheet" href="node_modules/@pastelcss/core/dist/pastel.css">
 ```
 
 Or import in your bundler entry:
 
 ```ts
-import 'pastelcss/css'
+import '@pastelcss/core/css'
 ```
 
 ### CSS + JS API (ESM)
 
 ```ts
-import 'pastelcss/css'
-import { accordion, alert, button } from 'pastelcss'
+import '@pastelcss/core/css'
+import { accordion, alert, button } from '@pastelcss/core'
 
 accordion.init()
 alert.init()
@@ -49,19 +43,55 @@ button.init()
 ### Auto-init (import side-effect)
 
 ```ts
-import 'pastelcss/css'
-import 'pastelcss'      // automatically calls init() on DOMContentLoaded
+import '@pastelcss/core/css'
+import '@pastelcss/core'   // automatically calls init() on DOMContentLoaded
 ```
 
-### SCSS source (for customisation)
+### SCSS source (for token overrides)
 
 ```scss
-// Override tokens before importing
-$color-primary: #a8d8ea;
-$radius-md: 0.75rem;
+// Override any token before importing
+@use '@pastelcss/core/src/scss/variables' with (
+  $color-primary:    #c8a8fd,
+  $color-background: #faf7ff,
+  $font-family-sans: 'My Font', sans-serif,
+);
 
-@use 'node_modules/pastelcss/src/scss/pastel';
+@use '@pastelcss/core/src/scss/pastel';
 ```
+
+Or override at runtime with CSS custom properties (no recompilation needed):
+
+```css
+:root {
+  --pastel-primary:      #c8a8fd;
+  --pastel-primary-dark: #6b30cc;
+  --pastel-background:   #faf7ff;
+}
+```
+
+---
+
+## Page layout shell
+
+Wrap your page in three layout classes for the standard header + sidebar + main + footer structure:
+
+```html
+<body class="pastel__page">
+
+  <header class="pastel__header pastel__header--sticky">…</header>
+
+  <div class="pastel__layout">
+    <aside class="pastel__sidebar">…</aside>
+    <main class="pastel__main">…</main>
+  </div>
+
+  <footer class="pastel__footer">…</footer>
+
+</body>
+```
+
+The sidebar is `position: sticky` and fills `calc(100vh - var(--pastel-header-height, 3.5rem))` automatically.
 
 ---
 
@@ -70,28 +100,34 @@ $radius-md: 0.75rem;
 PastelCSS ships seven VIBGYOR pastel themes. Apply one with a `data` attribute or a class:
 
 ```html
-<!-- attribute form (recommended) -->
+<!-- Attribute form (recommended) -->
 <html data-pastel-theme="violet">
 
-<!-- class form (useful for scoped theming) -->
-<div class="pastel-theme--blue">...</div>
+<!-- Class form (useful for scoped theming) -->
+<div class="pastel-theme--blue">…</div>
 ```
 
 Available theme names: `violet` · `indigo` · `blue` · `green` · `yellow` · `orange` · `red`
 
-Switch themes at runtime:
+### Dark mode
+
+```html
+<html data-pastel-theme="violet" data-pastel-mode="dark">
+```
+
+### Switch at runtime
 
 ```ts
-import { button } from 'pastelcss'
-// via data API
+// Vanilla
 document.documentElement.dataset.pastelTheme = 'green'
+document.documentElement.dataset.pastelMode  = 'dark'
 
-// via the JS helper
-import PastelCSS from 'pastelcss/shim'
+// JS API
+import PastelCSS from '@pastelcss/core/shim'
 PastelCSS.setTheme('orange')
 ```
 
-Or declaratively with a theme-toggle button:
+Or declaratively:
 
 ```html
 <button class="pastel__btn pastel__btn--ghost"
@@ -103,43 +139,60 @@ Or declaratively with a theme-toggle button:
 
 ---
 
+## Fonts
+
+PastelCSS sets the font-family stack but does not load fonts itself. Add the `<link>` below to `<head>`:
+
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Open+Sans:wght@400;500;600;700&family=KodeMono:wght@400;500;600;700&display=swap">
+```
+
+| Role | Default | Fallback |
+|---|---|---|
+| Sans-serif | Inter | Open Sans → system-ui |
+| Monospace | KodeMono | JetBrains Mono → ui-monospace |
+
+---
+
 ## Package exports
 
 | Export | Content |
 |---|---|
-| `pastelcss` | JS API — named exports + auto-init side-effect |
-| `pastelcss/css` | `dist/pastel.css` |
-| `pastelcss/css/min` | `dist/pastel.min.css` |
-| `pastelcss/shim` | `dist/pastel.shim.js` — IIFE, `window.PastelCSS` |
+| `@pastelcss/core` | JS API — named exports + auto-init |
+| `@pastelcss/core/css` | `dist/pastel.css` |
+| `@pastelcss/core/css/min` | `dist/pastel.min.css` |
+| `@pastelcss/core/shim` | `dist/pastel.shim.js` — IIFE, `window.PastelCSS` |
 
 ---
 
 ## Browser support
 
-| Browser | Minimum version |
+| Browser | Minimum |
 |---|---|
-| Chrome / Edge | 80+ |
-| Firefox | 75+ |
-| Safari | 13.1+ |
-| Opera | 67+ |
+| Chrome / Edge | 88+ |
+| Firefox | 78+ |
+| Safari | 14+ |
+| Opera | 74+ |
 
-For IE11 you would need to add a Babel transform step — the shim targets ES2015 which esbuild does not downlevel to ES5.
+Requires: CSS custom properties · `color-mix()` · `:focus-visible` · `aspect-ratio`.
 
 ---
 
 ## Accessibility
 
-All components are built to meet **WCAG 2.1 AA**:
+All components target **WCAG 2.1 AA**:
 
 - Every interactive element has a visible `:focus-visible` ring.
-- Colour contrast meets **4.5 : 1** for normal text in every theme.
-- Interactive components expose the correct ARIA roles, states, and properties.
-- Keyboard navigation is supported on all interactive components (see each component's doc for the key map).
+- Colour contrast ≥ 4.5 : 1 for normal text across all themes and modes.
+- Correct ARIA roles, states, and properties on all interactive components.
+- Full keyboard navigation (see each component page for the key map).
 
 ---
 
 ## Project info
 
-**Author:** Debaditya Malakar  
-**Organisation:** Lunar Cogs Studio  
+**Package:** `@pastelcss/core`  
+**Repository:** [github.com/DebadityaMalakar/pastelcss-core](https://github.com/DebadityaMalakar/pastelcss-core)  
+**Author:** Debaditya Malakar / Lunar Cogs Studio  
 **License:** MIT

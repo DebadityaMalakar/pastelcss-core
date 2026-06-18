@@ -20,7 +20,7 @@ Buttons trigger actions. Use `<button>` for actions and `<a href>` for navigatio
 | `pastel__btn--secondary` | Filled, secondary colour |
 | `pastel__btn--success` | Filled, success green |
 | `pastel__btn--warning` | Filled, warning yellow |
-| `pastel__btn--danger` | Filled, danger red |
+| `pastel__btn--failure` | Filled, failure red |
 | `pastel__btn--ghost` | Outlined, transparent background |
 | `pastel__btn--link` | Looks like a text link |
 
@@ -29,7 +29,7 @@ Buttons trigger actions. Use `<button>` for actions and `<a href>` for navigatio
 <button class="pastel__btn pastel__btn--secondary">Secondary</button>
 <button class="pastel__btn pastel__btn--success">Success</button>
 <button class="pastel__btn pastel__btn--warning">Warning</button>
-<button class="pastel__btn pastel__btn--danger">Danger</button>
+<button class="pastel__btn pastel__btn--failure">Failure</button>
 <button class="pastel__btn pastel__btn--ghost">Ghost</button>
 <button class="pastel__btn pastel__btn--link">Link</button>
 ```
@@ -93,11 +93,9 @@ Always combine the `disabled` attribute with `aria-disabled` for full compatibil
         aria-label="Saving…">Save</button>
 ```
 
-The spinning indicator is rendered via `::after` pseudo-element — no extra HTML needed.
+The spinner is rendered via `::after` pseudo-element — no extra markup needed.
 
 ### Toggle (aria-pressed)
-
-When the button has a binary on/off state, use `aria-pressed`. The JS API keeps it in sync automatically:
 
 ```html
 <button class="pastel__btn pastel__btn--ghost"
@@ -107,15 +105,13 @@ When the button has a binary on/off state, use `aria-pressed`. The JS API keeps 
 ```
 
 ```ts
-import { button } from 'pastelcss'
+import { button } from '@pastelcss/core'
 button.init() // wires aria-pressed toggling on click
 ```
 
 ---
 
 ## Button group
-
-Wrap related buttons in a group:
 
 ```html
 <div class="pastel__btn-group" role="group" aria-label="Text alignment">
@@ -137,7 +133,7 @@ Wrap related buttons in a group:
 | `aria-controls="id"` | Button controls another element |
 | `aria-busy="true"` | Loading / async operation in progress |
 | `aria-disabled="true"` + `disabled` | Disabled state |
-| `aria-describedby="id"` | Button has additional description |
+| `aria-describedby="id"` | Button has an additional description |
 
 ---
 
@@ -160,11 +156,11 @@ Wrap related buttons in a group:
 ## JS API
 
 ```ts
-import { button } from 'pastelcss'
+import { button } from '@pastelcss/core'
 
 button.init()              // wire all buttons on the page
 button.init(myContainer)   // wire buttons inside a specific element
 button.destroy()           // remove all listeners
 ```
 
-The button JS enhancement is optional — all visual states work with CSS alone.
+The JS enhancement is optional — all visual states work with CSS alone.
