@@ -10,6 +10,7 @@ export default function App() {
       <Route path="/getting-started"    component={DocPage} />
       <Route path="/themes"             component={DocPage} />
       <Route path="/components/:slug"   component={DocPage} />
+      <Route path="/utilities/:slug"    component={DocPage} />
     </Router>
   )
 }

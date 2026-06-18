@@ -83,10 +83,11 @@ export default function DocsNavbar() {
         <ul id="docs-nav-menu" class="pastel__navbar__list" role="list">
           <li><a class="pastel__navbar__link" href="/getting-started">Getting Started</a></li>
           <li><a class="pastel__navbar__link" href="/themes">Themes</a></li>
-          <li><a class="pastel__navbar__link" href="/components/button">Components</a></li>
+          <li><a class="pastel__navbar__link" href="/components/accordion">Components</a></li>
+          <li><a class="pastel__navbar__link" href="/utilities/spacing">Utilities</a></li>
           <li class="pastel__navbar__item--end">
             <a class="pastel__navbar__link"
-               href="https://github.com/lunarcogs/pastelcss"
+               href="https://github.com/DebadityaMalakar/pastelcss-core"
                target="_blank"
                rel="noopener noreferrer">
               GitHub <span aria-hidden="true">↗</span>
