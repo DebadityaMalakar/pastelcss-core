@@ -95,7 +95,7 @@ export default function Home() {
             Components
           </A>
           <a
-            href="https://github.com/lunarcogs/pastelcss"
+            href="https://github.com/DebadityaMalakar/pastelcss-core"
             class="pastel__btn pastel__btn--ghost pastel__btn--lg pastel__btn--pill"
             target="_blank"
             rel="noopener noreferrer"
@@ -154,12 +154,12 @@ export default function Home() {
       <section class="docs-quickstart" aria-labelledby="quickstart-heading">
         <h2 id="quickstart-heading" class="docs-quickstart__heading">Quick start</h2>
 
-        <p style={{ color: 'var(--pastel-text-muted)', 'margin-bottom': '1.25rem', 'font-size': '0.9375rem' }}>
-          Install via Bun, npm, or pnpm — or drop in the CDN shim for zero-build setups.
+        <p style={{ color: 'var(--pastel-muted)', 'margin-bottom': '1.25rem', 'font-size': '0.9375rem' }}>
+          Pre-release — install directly from GitHub. npm publish is planned for v1.0.0 stable.
         </p>
 
         <div class="docs-quickstart__block">
-          <pre><code><span class="docs-quickstart__comment"># Bun (recommended)</span>{'\n'}bun add @auriel/pastelcss{'\n\n'}<span class="docs-quickstart__comment"># npm / pnpm / yarn</span>{'\n'}npm install @auriel/pastelcss</code></pre>
+          <pre><code><span class="docs-quickstart__comment"># Bun (recommended)</span>{'\n'}bun add github:DebadityaMalakar/pastelcss-core{'\n\n'}<span class="docs-quickstart__comment"># npm / pnpm / yarn</span>{'\n'}npm install github:DebadityaMalakar/pastelcss-core</code></pre>
         </div>
 
         <div class="docs-quickstart__block">
