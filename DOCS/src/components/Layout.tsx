@@ -26,14 +26,14 @@ export default function Layout(props: ParentProps) {
           <a href="/themes">Themes</a>
           <a href="/components/button">Components</a>
           <a
-            href="https://github.com/lunarcogs/pastelcss"
+            href="https://github.com/DebadityaMalakar/pastelcss-core"
             target="_blank"
             rel="noopener noreferrer"
           >
             GitHub ↗
           </a>
           <a
-            href="https://github.com/lunarcogs/pastelcss/blob/main/LICENSE"
+            href="https://github.com/DebadityaMalakar/pastelcss-core/blob/main/LICENSE"
             target="_blank"
             rel="noopener noreferrer"
           >
