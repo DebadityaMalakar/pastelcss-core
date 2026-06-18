@@ -1,0 +1,161 @@
+@use '../tokens' as *;
+
+// ─── PastelCSS · Alert ────────────────────────────────────────────────────────
+//
+// ARIA guidance:
+//   - Use role="alert" + aria-live="assertive" for urgent messages (errors).
+//   - Use role="status" + aria-live="polite"   for informational messages.
+//   - The dismiss button must have aria-label="Dismiss alert".
+//   - When dismissed, move focus to a logical next element (handled by JS shim).
+//
+// HTML example:
+//   <div class="pastel__alert pastel__alert--success"
+//        role="status"
+//        aria-live="polite"
+//        aria-atomic="true">
+//     <span class="pastel__alert__icon" aria-hidden="true">✓</span>
+//     <div class="pastel__alert__body">
+//       <strong class="pastel__alert__title">Saved</strong>
+//       <p class="pastel__alert__text">Your changes have been saved.</p>
+//     </div>
+//     <button class="pastel__alert__dismiss pastel__btn pastel__btn--ghost pastel__btn--icon"
+//             aria-label="Dismiss alert"
+//             data-pastel-dismiss>
+//       <span aria-hidden="true">&#xd7;</span>
+//     </button>
+//   </div>
+//
+// Variants:  pastel__alert--info | --success | --warning | --failure
+// Modifiers: pastel__alert--banner  (full-width, no radius)
+//            pastel__alert--outline (border-only style)
+
+// ─── Base ─────────────────────────────────────────────────────────────────────
+
+.pastel__alert {
+  display: flex;
+  align-items: flex-start;
+  gap: $space-3;
+  padding: $space-4 $space-5;
+  border: $border-width solid transparent;
+  border-radius: var(--pastel-radius-md, #{$radius-md});
+  font-family: $font-family-base;
+  font-size: $font-size-sm;
+  line-height: $line-height-base;
+  color: var(--pastel-text);
+
+  &.pastel__alert--dismissing {
+    opacity: 0;
+    transform: translateY(-$space-2);
+    transition:
+      opacity   $transition-base,
+      transform $transition-base;
+    pointer-events: none;
+  }
+
+  &.pastel__alert--banner {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+}
+
+// ─── Variants ────────────────────────────────────────────────────────────────
+
+.pastel__alert--info {
+  background-color: color-mix(in srgb, #{$blue-300} 20%, transparent);
+  border-color: $blue-300;
+  color: $blue-900;
+
+  .pastel__alert__icon { color: $blue-600; }
+
+  &.pastel__alert--outline {
+    background-color: transparent;
+    border-color: $blue-400;
+  }
+}
+
+.pastel__alert--success {
+  background-color: color-mix(in srgb, #{$green-300} 20%, transparent);
+  border-color: $green-300;
+  color: $green-900;
+
+  .pastel__alert__icon { color: $green-600; }
+
+  &.pastel__alert--outline {
+    background-color: transparent;
+    border-color: $green-400;
+  }
+}
+
+.pastel__alert--warning {
+  background-color: color-mix(in srgb, #{$yellow-300} 30%, transparent);
+  border-color: $yellow-400;
+  color: $yellow-900;
+
+  .pastel__alert__icon { color: $yellow-700; }
+
+  &.pastel__alert--outline {
+    background-color: transparent;
+    border-color: $yellow-500;
+  }
+}
+
+.pastel__alert--failure,
+.pastel__alert--error {
+  background-color: color-mix(in srgb, #{$red-300} 20%, transparent);
+  border-color: $red-300;
+  color: $red-900;
+
+  .pastel__alert__icon { color: $red-600; }
+
+  &.pastel__alert--outline {
+    background-color: transparent;
+    border-color: $red-400;
+  }
+}
+
+// ─── Sub-elements ─────────────────────────────────────────────────────────────
+
+.pastel__alert__icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.05em;
+}
+
+.pastel__alert__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.pastel__alert__title {
+  display: block;
+  font-weight: $font-weight-semi;
+  font-size: $font-size-sm;
+  margin-bottom: $space-1;
+}
+
+.pastel__alert__text {
+  margin: 0;
+  font-size: $font-size-sm;
+  opacity: 0.9;
+}
+
+// ─── Dismiss button ───────────────────────────────────────────────────────────
+.pastel__alert__dismiss {
+  flex-shrink: 0;
+  margin: (-$space-1) (-$space-2) (-$space-1) auto;
+  opacity: 0.65;
+  transition: opacity $transition-fast;
+
+  &:hover { opacity: 1; }
+
+  &:focus-visible {
+    opacity: 1;
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+    border-radius: $radius-sm;
+  }
+}

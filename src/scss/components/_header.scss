@@ -1,0 +1,164 @@
+@use '../tokens' as *;
+
+// ─── PastelCSS · Header ───────────────────────────────────────────────────────
+//
+// A page-level header containing the site identity and in-page anchor links.
+// Distinction from Navbar: Header links point to sections of the CURRENT page
+// (via fragment anchors); Navbar links point to different pages or external URLs.
+//
+// HTML example:
+//   <header class="pastel__header" role="banner">
+//     <div class="pastel__header__inner">
+//       <a class="pastel__header__brand" href="#top">
+//         <img class="pastel__header__logo" src="/logo.svg" alt="PastelCSS">
+//         <span class="pastel__header__brand-name">PastelCSS</span>
+//       </a>
+//
+//       <nav class="pastel__header__toc" aria-label="On this page">
+//         <ul class="pastel__header__toc-list">
+//           <li><a class="pastel__header__toc-link" href="#usage">Usage</a></li>
+//           <li><a class="pastel__header__toc-link" href="#api">API</a></li>
+//         </ul>
+//       </nav>
+//
+//       <div class="pastel__header__actions">
+//         <button class="pastel__btn pastel__btn--ghost pastel__btn--sm">Theme</button>
+//       </div>
+//     </div>
+//   </header>
+//
+// Modifiers:
+//   pastel__header--sticky   : sticks to top of viewport (position: sticky)
+//   pastel__header--bordered : bottom border instead of shadow
+//   pastel__header--transparent : no background (overlay for hero sections)
+
+// ─── Root ─────────────────────────────────────────────────────────────────────
+
+.pastel__header {
+  --pastel-header-height: 3.5rem;
+  width: 100%;
+  background-color: var(--pastel-surface);
+  box-shadow: var(--pastel-shadow-sm, #{$shadow-sm});
+  z-index: $z-sticky;
+
+  &.pastel__header--sticky {
+    position: sticky;
+    top: 0;
+  }
+
+  &.pastel__header--bordered {
+    box-shadow: none;
+    border-bottom: $border-width solid var(--pastel-border);
+  }
+
+  &.pastel__header--transparent {
+    background-color: transparent;
+    box-shadow: none;
+    border-bottom: none;
+  }
+}
+
+// ─── Inner layout (max-width wrapper) ────────────────────────────────────────
+
+.pastel__header__inner {
+  display: flex;
+  align-items: center;
+  gap: $space-6;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 $space-6;
+  height: 3.5rem;
+}
+
+// ─── Brand / logo area ────────────────────────────────────────────────────────
+
+.pastel__header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-3;
+  text-decoration: none;
+  color: var(--pastel-text);
+  font-weight: $font-weight-bold;
+  font-size: $font-size-md;
+  flex-shrink: 0;
+
+  &:hover { opacity: 0.85; }
+
+  &:focus-visible {
+    outline: 2px solid var(--pastel-border-focus);
+    outline-offset: 3px;
+    border-radius: $radius-sm;
+  }
+}
+
+.pastel__header__logo {
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+}
+
+.pastel__header__brand-name {
+  white-space: nowrap;
+}
+
+// ─── In-page table-of-contents nav ───────────────────────────────────────────
+// These links anchor to sections on the CURRENT page.
+
+.pastel__header__toc {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.pastel__header__toc-list {
+  display: flex;
+  align-items: center;
+  gap: $space-1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+
+.pastel__header__toc-link {
+  display: inline-flex;
+  align-items: center;
+  padding: $space-2 $space-3;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-normal;
+  color: var(--pastel-muted);
+  text-decoration: none;
+  border-radius: $radius-md;
+  white-space: nowrap;
+  transition:
+    color            $transition-fast,
+    background-color $transition-fast;
+
+  &:hover {
+    color: var(--pastel-text);
+    background-color: color-mix(in srgb, var(--pastel-primary) 10%, transparent);
+  }
+
+  &[aria-current="true"],
+  &.pastel__header__toc-link--active {
+    color: var(--pastel-primary-dark);
+    background-color: color-mix(in srgb, var(--pastel-primary) 15%, transparent);
+    font-weight: $font-weight-medium;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--pastel-border-focus);
+    outline-offset: 1px;
+  }
+}
+
+// ─── Actions slot ─────────────────────────────────────────────────────────────
+
+.pastel__header__actions {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  flex-shrink: 0;
+  margin-left: auto;
+}

@@ -1,0 +1,20 @@
+# Documentation web app — excluded from npm package
+DOCS/
+
+# internal tooling
+.claude/
+build.ts
+*.test.ts
+*.spec.ts
+
+# config that consumers don't need
+.gitignore
+.eslintrc*
+.prettierrc*
+
+# CI / env
+.env*
+.github/
+coverage/
+*.lcov
+*.tsbuildinfo

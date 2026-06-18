@@ -1,0 +1,221 @@
+@use '../tokens' as *;
+
+// ─── PastelCSS · Typography Utilities ────────────────────────────────────────
+//
+// Font-face loading note:
+//   Load Inter + Open Sans via <link> in <head>:
+//     <link rel="preconnect" href="https://fonts.googleapis.com">
+//     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Open+Sans:wght@400;500;600;700&family=KodeMono:wght@400;500;600;700&display=swap">
+//   Or self-host via @font-face in your project-level stylesheet.
+//
+// Font families
+//   .font-sans   .font-mono
+//
+// Size scale
+//   .text-xs  .text-sm  .text-base  .text-md  .text-lg  .text-xl  .text-2xl  .text-3xl
+//
+// Weight
+//   .font-normal  .font-medium  .font-semi  .font-bold
+//
+// Line-height
+//   .leading-tight  .leading-snug  .leading-base  .leading-loose
+//
+// Alignment
+//   .text-left  .text-center  .text-right  .text-justify
+//
+// Transform / decoration
+//   .uppercase  .lowercase  .capitalize
+//   .italic  .not-italic
+//   .underline  .no-underline  .line-through
+//   .tracking-tight  .tracking-normal  .tracking-wide  .tracking-wider
+//   .truncate  .break-word  .no-wrap
+//
+// Color
+//   .text-primary  .text-secondary  .text-tertiary
+//   .text-muted  .text-success  .text-warning  .text-failure
+//
+// Heading helper classes (use without resetting block margins)
+//   .h1 … .h6
+//
+// Prose wrapper (sensible reading-width content)
+//   .prose
+
+// ─── Font families ────────────────────────────────────────────────────────────
+
+.font-sans { font-family: $font-family-sans; }
+.font-mono { font-family: $font-family-mono; }
+
+// ─── Size scale ───────────────────────────────────────────────────────────────
+
+.text-xs   { font-size: $font-size-xs;   }
+.text-sm   { font-size: $font-size-sm;   }
+.text-base { font-size: $font-size-base; }
+.text-md   { font-size: $font-size-md;   }
+.text-lg   { font-size: $font-size-lg;   }
+.text-xl   { font-size: $font-size-xl;   }
+.text-2xl  { font-size: $font-size-2xl;  }
+.text-3xl  { font-size: $font-size-3xl;  }
+
+// ─── Weight ───────────────────────────────────────────────────────────────────
+
+.font-normal { font-weight: $font-weight-normal; }
+.font-medium { font-weight: $font-weight-medium; }
+.font-semi   { font-weight: $font-weight-semi;   }
+.font-bold   { font-weight: $font-weight-bold;   }
+
+// ─── Line-height ──────────────────────────────────────────────────────────────
+
+.leading-tight { line-height: $line-height-tight; }
+.leading-snug  { line-height: $line-height-snug;  }
+.leading-base  { line-height: $line-height-base;  }
+.leading-loose { line-height: $line-height-loose; }
+
+// ─── Alignment ────────────────────────────────────────────────────────────────
+
+.text-left    { text-align: left;    }
+.text-center  { text-align: center;  }
+.text-right   { text-align: right;   }
+.text-justify { text-align: justify; }
+
+// ─── Transform ────────────────────────────────────────────────────────────────
+
+.uppercase    { text-transform: uppercase;  }
+.lowercase    { text-transform: lowercase;  }
+.capitalize   { text-transform: capitalize; }
+
+// ─── Style ────────────────────────────────────────────────────────────────────
+
+.italic     { font-style: italic;  }
+.not-italic { font-style: normal;  }
+
+// ─── Decoration ───────────────────────────────────────────────────────────────
+
+.underline     { text-decoration: underline;    text-underline-offset: 2px; }
+.no-underline  { text-decoration: none;         }
+.line-through  { text-decoration: line-through; }
+
+// ─── Letter-spacing ───────────────────────────────────────────────────────────
+
+.tracking-tight  { letter-spacing: -0.02em; }
+.tracking-normal { letter-spacing: 0;       }
+.tracking-wide   { letter-spacing: 0.05em;  }
+.tracking-wider  { letter-spacing: 0.1em;   }
+.tracking-widest { letter-spacing: 0.15em;  }
+
+// ─── Overflow / wrapping ──────────────────────────────────────────────────────
+
+.truncate   {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.break-word { overflow-wrap: break-word; word-break: break-word; }
+.no-wrap    { white-space: nowrap; }
+
+// ─── Color ────────────────────────────────────────────────────────────────────
+
+.text-primary   { color: var(--pastel-primary-dark); }
+.text-secondary { color: var(--pastel-secondary-dark); }
+.text-tertiary  { color: var(--pastel-tertiary-dark); }
+.text-muted     { color: var(--pastel-muted); }
+.text-success   { color: $green-700; }
+.text-warning   { color: $yellow-700; }
+.text-failure   { color: $red-700; }
+.text-body      { color: var(--pastel-text); }
+
+// ─── Numeric tabular ─────────────────────────────────────────────────────────
+
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+// ─── Heading helpers ──────────────────────────────────────────────────────────
+
+.h1 { font-size: $font-size-3xl; font-weight: $font-weight-bold; line-height: $line-height-tight; }
+.h2 { font-size: $font-size-2xl; font-weight: $font-weight-bold; line-height: $line-height-tight; }
+.h3 { font-size: $font-size-xl;  font-weight: $font-weight-semi; line-height: $line-height-snug;  }
+.h4 { font-size: $font-size-lg;  font-weight: $font-weight-semi; line-height: $line-height-snug;  }
+.h5 { font-size: $font-size-md;  font-weight: $font-weight-semi; line-height: $line-height-snug;  }
+.h6 { font-size: $font-size-sm;  font-weight: $font-weight-semi; line-height: $line-height-base;  }
+
+// ─── Prose container ──────────────────────────────────────────────────────────
+// Opinionated reading styles for long-form content (docs, articles).
+
+.prose {
+  max-width: 65ch;
+  font-size: $font-size-base;
+  line-height: $line-height-base;
+  color: var(--pastel-text);
+
+  h1, h2, h3, h4, h5, h6 {
+    margin: $space-8 0 $space-3;
+    font-weight: $font-weight-bold;
+    line-height: $line-height-tight;
+    color: var(--pastel-text);
+
+    &:first-child { margin-top: 0; }
+  }
+
+  h1 { font-size: $font-size-2xl; }
+  h2 { font-size: $font-size-xl;  }
+  h3 { font-size: $font-size-lg;  }
+  h4 { font-size: $font-size-md;  }
+
+  p  { margin: 0 0 $space-4; }
+
+  ul, ol {
+    margin: 0 0 $space-4;
+    padding-left: $space-6;
+
+    li + li { margin-top: $space-2; }
+  }
+
+  blockquote {
+    margin: $space-6 0;
+    padding: $space-4 $space-5;
+    border-left: 3px solid var(--pastel-primary);
+    background-color: color-mix(in srgb, var(--pastel-primary) 8%, var(--pastel-surface));
+    border-radius: 0 $radius-md $radius-md 0;
+    color: var(--pastel-muted);
+    font-style: italic;
+
+    p:last-child { margin-bottom: 0; }
+  }
+
+  code {
+    font-family: $font-family-mono;
+    font-size: 0.875em;
+    padding: 0.1em 0.35em;
+    border-radius: $radius-sm;
+    background-color: color-mix(in srgb, var(--pastel-primary) 10%, var(--pastel-surface));
+    color: var(--pastel-primary-dark);
+  }
+
+  pre {
+    margin: $space-6 0;
+    padding: $space-4 $space-5;
+    border-radius: $radius-md;
+    background-color: var(--pastel-surface-raised);
+    border: $border-width solid var(--pastel-border);
+    overflow-x: auto;
+
+    code {
+      padding: 0;
+      background: none;
+      color: inherit;
+      font-size: $font-size-sm;
+    }
+  }
+
+  hr {
+    margin: $space-8 0;
+    border: none;
+    border-top: $border-width solid var(--pastel-border);
+  }
+
+  a {
+    color: var(--pastel-primary-dark);
+    text-underline-offset: 2px;
+  }
+
+  strong { font-weight: $font-weight-semi; }
+}

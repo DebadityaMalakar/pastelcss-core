@@ -1,0 +1,213 @@
+@use '../tokens' as *;
+
+// ─── PastelCSS · Dropdown ────────────────────────────────────────────────────
+//
+// A single-select listbox dropdown. The trigger is any focusable element;
+// the menu is a <ul role="listbox"> positioned relative to the wrapper.
+//
+// CSS-only: the menu stays hidden until JS adds .pastel__dropdown--open.
+// JS-enhanced: src/ts/components/dropdown.ts handles all state.
+//
+// HTML structure:
+//   <div class="pastel__dropdown" data-pastel-dropdown>
+//     <button class="pastel__btn pastel__btn--ghost pastel__dropdown__trigger"
+//             aria-haspopup="listbox"
+//             aria-expanded="false"
+//             aria-controls="dd-1"
+//             id="dd-trigger-1">
+//       Violet ▾
+//     </button>
+//
+//     <ul class="pastel__dropdown__menu"
+//         id="dd-1"
+//         role="listbox"
+//         aria-labelledby="dd-trigger-1"
+//         hidden>
+//
+//       <!-- Optional group -->
+//       <li class="pastel__dropdown__group" role="presentation">
+//         <span class="pastel__dropdown__group-label" role="presentation">Light</span>
+//       </li>
+//
+//       <li class="pastel__dropdown__option"
+//           role="option"
+//           aria-selected="true"
+//           data-value="violet">
+//         <span class="pastel__dropdown__option-swatch" style="background:#C9B1FF"></span>
+//         Violet
+//         <span class="pastel__dropdown__option-check" aria-hidden="true">✓</span>
+//       </li>
+//
+//       <li class="pastel__dropdown__divider" role="presentation"></li>
+//     </ul>
+//   </div>
+//
+// Placement modifiers on .pastel__dropdown:
+//   pastel__dropdown--up       : menu opens upward
+//   pastel__dropdown--right    : menu aligns to right edge of trigger
+//   pastel__dropdown--full     : menu matches trigger width
+
+// ─── Wrapper ─────────────────────────────────────────────────────────────────
+
+.pastel__dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+// ─── Trigger ─────────────────────────────────────────────────────────────────
+// Extends any .pastel__btn. The chevron rotates when open.
+
+.pastel__dropdown__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+
+  &::after {
+    content: '';
+    display: inline-block;
+    width: 0.75em;
+    height: 0.75em;
+    flex-shrink: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: transform $transition-base;
+    margin-left: auto;
+  }
+
+  .pastel__dropdown--open > & {
+    &::after { transform: rotate(180deg); }
+  }
+
+  &[aria-expanded="true"]::after { transform: rotate(180deg); }
+}
+
+// ─── Menu ─────────────────────────────────────────────────────────────────────
+
+.pastel__dropdown__menu {
+  position: absolute;
+  top: calc(100% + #{$space-1});
+  left: 0;
+  z-index: $z-dropdown;
+  min-width: max(100%, 12rem);
+  max-height: 20rem;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: $space-2 0;
+  background-color: var(--pastel-surface);
+  border: $border-width solid var(--pastel-border);
+  border-radius: var(--pastel-radius-md, #{$radius-md});
+  box-shadow: var(--pastel-shadow-md, #{$shadow-md});
+  outline: none;
+
+  // Placement modifiers
+  .pastel__dropdown--up & {
+    top: auto;
+    bottom: calc(100% + #{$space-1});
+  }
+
+  .pastel__dropdown--right & {
+    left: auto;
+    right: 0;
+  }
+
+  .pastel__dropdown--full & {
+    min-width: 100%;
+  }
+
+  // Hidden state — JS removes [hidden] and adds --open
+  &[hidden] { display: none; }
+
+  // Entry animation when shown
+  .pastel__dropdown--open > & {
+    display: block;
+    animation: pastel-dropdown-in $transition-base both;
+  }
+}
+
+@keyframes pastel-dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-$space-2);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ─── Option ───────────────────────────────────────────────────────────────────
+
+.pastel__dropdown__option {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-2 $space-4;
+  font-size: $font-size-sm;
+  color: var(--pastel-text);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color $transition-fast;
+
+  &:hover,
+  &[data-pastel-focused] {
+    background-color: color-mix(in srgb, var(--pastel-primary) 12%, transparent);
+    color: var(--pastel-text);
+  }
+
+  &[aria-selected="true"] {
+    color: var(--pastel-primary-dark);
+    font-weight: $font-weight-medium;
+    background-color: color-mix(in srgb, var(--pastel-primary) 10%, transparent);
+  }
+
+  &[aria-disabled="true"] {
+    opacity: 0.45;
+    pointer-events: none;
+    cursor: default;
+  }
+}
+
+// Colour swatch (optional, for theme pickers)
+.pastel__dropdown__option-swatch {
+  display: inline-block;
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: $radius-full;
+  border: $border-width solid rgba(0, 0, 0, 0.12);
+  flex-shrink: 0;
+}
+
+// Check mark — only visible when aria-selected="true"
+.pastel__dropdown__option-check {
+  margin-left: auto;
+  opacity: 0;
+  font-size: $font-size-xs;
+  color: var(--pastel-primary-dark);
+
+  .pastel__dropdown__option[aria-selected="true"] & {
+    opacity: 1;
+  }
+}
+
+// ─── Group label ─────────────────────────────────────────────────────────────
+
+.pastel__dropdown__group-label {
+  display: block;
+  padding: $space-2 $space-4 $space-1;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-bold;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--pastel-muted);
+}
+
+// ─── Divider ─────────────────────────────────────────────────────────────────
+
+.pastel__dropdown__divider {
+  height: $border-width;
+  background-color: var(--pastel-border);
+  margin: $space-2 0;
+}

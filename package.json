@@ -1,0 +1,45 @@
+{
+  "name": "@pastelcss/core",
+  "version": "0.1.0",
+  "description": "A pastel-themed CSS framework with optional TypeScript API and shim",
+  "type": "module",
+  "main": "./dist/pastel.js",
+  "module": "./dist/pastel.js",
+  "style": "./dist/pastel.css",
+  "exports": {
+    ".": {
+      "import": "./dist/pastel.js"
+    },
+    "./css": "./dist/pastel.css",
+    "./css/min": "./dist/pastel.min.css",
+    "./shim": "./dist/pastel.shim.js"
+  },
+  "files": [
+    "src/",
+    "dist/"
+  ],
+  "scripts": {
+    "build": "bun run build.ts",
+    "build:watch": "bun --watch run build.ts",
+    "docs:dev": "bun --cwd DOCS run dev",
+    "docs:build": "bun --cwd DOCS run build",
+    "docs:deploy": "bun run build && bun --cwd DOCS run build && vercel DOCS --prod"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "esbuild": "^0.25.0",
+    "sass": "^1.89.0",
+    "typescript": "^5.8.0"
+  },
+  "keywords": ["css", "framework", "pastel", "scss", "design-system"],
+  "author": "Debaditya Malakar <debadityamalakar@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DebadityaMalakar/pastelcss-core"
+  },
+  "homepage": "https://github.com/DebadityaMalakar/pastelcss-core#readme",
+  "bugs": {
+    "url": "https://github.com/DebadityaMalakar/pastelcss-core/issues"
+  },
+  "license": "MIT"
+}

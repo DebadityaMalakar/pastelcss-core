@@ -1,0 +1,220 @@
+@use '../tokens' as *;
+
+// ─── PastelCSS · Navbar ───────────────────────────────────────────────────────
+//
+// A site-level navigation bar. Links point to DIFFERENT pages or external URLs.
+// Distinction from Header: Navbar = inter-page navigation; Header = intra-page.
+//
+// HTML example:
+//   <nav class="pastel__navbar" aria-label="Main navigation">
+//     <div class="pastel__navbar__inner">
+//       <a class="pastel__navbar__brand" href="/">
+//         <img class="pastel__navbar__logo" src="/logo.svg" alt="">
+//         <span>PastelCSS</span>
+//       </a>
+//
+//       <button class="pastel__navbar__burger pastel__btn pastel__btn--ghost pastel__btn--icon"
+//               aria-expanded="false"
+//               aria-controls="navbar-menu"
+//               aria-label="Open navigation menu">
+//         ☰
+//       </button>
+//
+//       <div class="pastel__navbar__menu" id="navbar-menu">
+//         <ul class="pastel__navbar__list">
+//           <li>
+//             <a class="pastel__navbar__link pastel__navbar__link--active"
+//                href="/components" aria-current="page">Components</a>
+//           </li>
+//           <li>
+//             <a class="pastel__navbar__link" href="/themes">Themes</a>
+//           </li>
+//           <li class="pastel__navbar__item--end">
+//             <a class="pastel__navbar__link" href="https://github.com/…"
+//                target="_blank" rel="noopener noreferrer">
+//               GitHub <span aria-hidden="true">↗</span>
+//             </a>
+//           </li>
+//         </ul>
+//       </div>
+//     </div>
+//   </nav>
+//
+// Modifiers:
+//   pastel__navbar--sticky      : position: sticky; top: 0
+//   pastel__navbar--bordered    : bottom border instead of shadow
+//   pastel__navbar--transparent : no background / no shadow
+
+// ─── Root ─────────────────────────────────────────────────────────────────────
+
+.pastel__navbar {
+  width: 100%;
+  background-color: var(--pastel-surface);
+  box-shadow: var(--pastel-shadow-sm, #{$shadow-sm});
+  z-index: $z-sticky;
+
+  &.pastel__navbar--sticky {
+    position: sticky;
+    top: 0;
+  }
+
+  &.pastel__navbar--bordered {
+    box-shadow: none;
+    border-bottom: $border-width solid var(--pastel-border);
+  }
+
+  &.pastel__navbar--transparent {
+    background-color: transparent;
+    box-shadow: none;
+  }
+}
+
+// ─── Inner layout ─────────────────────────────────────────────────────────────
+
+.pastel__navbar__inner {
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 $space-6;
+  height: 3.5rem;
+}
+
+// ─── Brand ────────────────────────────────────────────────────────────────────
+
+.pastel__navbar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-3;
+  text-decoration: none;
+  color: var(--pastel-text);
+  font-weight: $font-weight-bold;
+  font-size: $font-size-md;
+  flex-shrink: 0;
+
+  &:hover { opacity: 0.85; }
+
+  &:focus-visible {
+    outline: 2px solid var(--pastel-border-focus);
+    outline-offset: 3px;
+    border-radius: $radius-sm;
+  }
+}
+
+.pastel__navbar__logo {
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+}
+
+// ─── Menu (collapsible on mobile) ─────────────────────────────────────────────
+
+.pastel__navbar__menu {
+  display: flex;
+  align-items: center;
+  flex: 1;
+
+  // Collapsed on mobile — JS sets aria-expanded on the burger button
+  @media (max-width: 48em) {
+    display: none;
+    position: absolute;
+    top: 3.5rem;
+    left: 0;
+    right: 0;
+    background-color: var(--pastel-surface);
+    border-bottom: $border-width solid var(--pastel-border);
+    box-shadow: var(--pastel-shadow-md, #{$shadow-md});
+    z-index: $z-dropdown;
+    padding: $space-3 $space-4;
+
+    &.pastel__navbar__menu--open {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+}
+
+// ─── List ─────────────────────────────────────────────────────────────────────
+
+.pastel__navbar__list {
+  display: flex;
+  align-items: center;
+  gap: $space-1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+
+  @media (max-width: 48em) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+  }
+}
+
+// ─── Items ────────────────────────────────────────────────────────────────────
+
+.pastel__navbar__item--end {
+  margin-left: auto;
+
+  @media (max-width: 48em) {
+    margin-left: 0;
+    margin-top: $space-2;
+    padding-top: $space-2;
+    border-top: $border-width solid var(--pastel-border);
+  }
+}
+
+// ─── Link ─────────────────────────────────────────────────────────────────────
+
+.pastel__navbar__link {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-1;
+  padding: $space-2 $space-3;
+  border-radius: $radius-md;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-normal;
+  color: var(--pastel-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    color            $transition-fast,
+    background-color $transition-fast;
+
+  &:hover {
+    color: var(--pastel-text);
+    background-color: color-mix(in srgb, var(--pastel-primary) 10%, transparent);
+  }
+
+  &.pastel__navbar__link--active,
+  &[aria-current="page"] {
+    color: var(--pastel-primary-dark);
+    background-color: color-mix(in srgb, var(--pastel-primary) 15%, transparent);
+    font-weight: $font-weight-medium;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--pastel-border-focus);
+    outline-offset: 1px;
+  }
+
+  @media (max-width: 48em) {
+    padding: $space-3 $space-3;
+    font-size: $font-size-base;
+    border-radius: $radius-md;
+  }
+}
+
+// ─── Burger button ────────────────────────────────────────────────────────────
+
+.pastel__navbar__burger {
+  display: none;
+  margin-left: auto;
+
+  @media (max-width: 48em) {
+    display: inline-flex;
+  }
+}

@@ -1,0 +1,168 @@
+@use '../tokens' as *;
+
+// ─── PastelCSS · Accordion ───────────────────────────────────────────────────
+//
+// Works CSS-only via <details>/<summary>, OR with the JS enhancement
+// (src/ts/components/accordion.ts) for custom elements + animations.
+//
+// CSS-only HTML (native <details>):
+//   <details class="pastel__accordion">
+//     <summary class="pastel__accordion__trigger">Title</summary>
+//     <div class="pastel__accordion__panel">Content</div>
+//   </details>
+//
+// JS-enhanced HTML (div-based, full ARIA, animated):
+//   <div class="pastel__accordion" data-pastel-accordion>
+//     <div class="pastel__accordion__item">
+//       <button class="pastel__accordion__trigger"
+//               id="acc-trigger-1"
+//               aria-expanded="false"
+//               aria-controls="acc-panel-1">Title</button>
+//       <div class="pastel__accordion__panel"
+//            id="acc-panel-1"
+//            role="region"
+//            aria-labelledby="acc-trigger-1"
+//            hidden>
+//         Content
+//       </div>
+//     </div>
+//   </div>
+//
+// Modifier classes:
+//   pastel__accordion--flush   : no outer border/shadow
+//   pastel__accordion--joined  : items share borders (no gap)
+//   pastel__accordion--separate: items are visually distinct cards
+
+// ─── Container ───────────────────────────────────────────────────────────────
+
+.pastel__accordion {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  width: 100%;
+
+  &.pastel__accordion--joined  { gap: 0; }
+  &.pastel__accordion--flush   { border: none; box-shadow: none; background: none; }
+}
+
+// ─── Item ─────────────────────────────────────────────────────────────────────
+
+.pastel__accordion__item {
+  background-color: var(--pastel-surface);
+  border: $border-width solid var(--pastel-border);
+  border-radius: var(--pastel-radius-md, #{$radius-md});
+  overflow: hidden;
+  transition: box-shadow $transition-base;
+
+  &:hover { box-shadow: var(--pastel-shadow-sm, #{$shadow-sm}); }
+
+  .pastel__accordion--joined & {
+    border-radius: 0;
+    border-bottom-width: 0;
+
+    &:first-child { border-radius: $radius-md $radius-md 0 0; }
+    &:last-child  { border-radius: 0 0 $radius-md $radius-md; border-bottom-width: $border-width; }
+  }
+}
+
+// ─── Trigger ─────────────────────────────────────────────────────────────────
+
+.pastel__accordion__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: $space-4 $space-5;
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  color: var(--pastel-text);
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+  gap: $space-3;
+  transition:
+    background-color $transition-fast,
+    color $transition-fast;
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--pastel-primary) 8%, transparent);
+    color: var(--pastel-primary-dark);
+  }
+
+  // WCAG 2.4.11 focus indicator
+  &:focus-visible {
+    outline: 2px solid var(--pastel-border-focus);
+    outline-offset: -2px;
+    border-radius: $radius-md;
+  }
+
+  // Chevron icon — rotates when expanded
+  &::after {
+    content: '';
+    display: block;
+    flex-shrink: 0;
+    width: 1em;
+    height: 1em;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: transform $transition-base;
+  }
+
+  // Open state — JS sets aria-expanded="true"; <details> uses [open] on parent
+  &[aria-expanded="true"]::after,
+  details[open] > &::after {
+    transform: rotate(180deg);
+  }
+
+  &[aria-expanded="true"] {
+    color: var(--pastel-primary-dark);
+  }
+}
+
+// Native <details> trigger (summary element)
+.pastel__accordion > summary.pastel__accordion__trigger,
+details.pastel__accordion > summary.pastel__accordion__trigger {
+  list-style: none;
+
+  &::-webkit-details-marker { display: none; }
+}
+
+// ─── Panel ────────────────────────────────────────────────────────────────────
+
+.pastel__accordion__panel {
+  padding: 0 $space-5 $space-4;
+  color: var(--pastel-text);
+  font-size: $font-size-base;
+  line-height: $line-height-base;
+
+  // JS-driven animation (height transition handled via JS style attribute)
+  overflow: hidden;
+  transition: height $transition-base;
+
+  // When JS is NOT present, hidden attr hides the panel
+  &[hidden] { display: none; }
+
+  // Animated open state managed by JS
+  &.pastel__accordion__panel--animating { display: block; }
+}
+
+// Native <details> panel
+details.pastel__accordion > .pastel__accordion__panel,
+.pastel__accordion > details > .pastel__accordion__panel {
+  display: block;
+}
+
+// ─── Icon slot (optional leading icon in trigger) ─────────────────────────────
+
+.pastel__accordion__icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: 1.25em;
+  height: 1.25em;
+  color: var(--pastel-primary-dark);
+}

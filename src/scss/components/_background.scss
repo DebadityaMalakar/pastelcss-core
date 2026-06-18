@@ -1,0 +1,164 @@
+@use '../tokens' as *;
+@use 'sass:map';
+
+// ─── PastelCSS · Background Utilities ────────────────────────────────────────
+//
+// Two families:
+//
+// 1. Semantic (theme-aware via CSS custom properties)
+//    .pastel__bg, .pastel__bg--surface, .pastel__bg--primary …
+//    These respond to [data-pastel-theme] and [data-pastel-mode] switches.
+//
+// 2. Raw-palette (compile-time, theme-independent)
+//    .pastel__bg--violet-100, .pastel__bg--orange-300 …
+//    Useful for pinning a section to a specific hue regardless of active theme.
+
+// ─── 1. Semantic utilities ────────────────────────────────────────────────────
+
+.pastel__bg {
+  background-color: var(--pastel-background);
+  color:            var(--pastel-text);
+}
+
+.pastel__bg--surface {
+  background-color: var(--pastel-surface);
+  color:            var(--pastel-text);
+}
+
+.pastel__bg--raised {
+  background-color: var(--pastel-surface-raised);
+  color:            var(--pastel-text);
+}
+
+// Tinted: primary hue blended into surface — lightweight "highlighted" section
+.pastel__bg--tinted {
+  background-color: color-mix(in srgb, var(--pastel-primary) 12%, var(--pastel-surface));
+  color:            var(--pastel-text);
+}
+
+// Tinted darker — for callouts, banners
+.pastel__bg--tinted-strong {
+  background-color: color-mix(in srgb, var(--pastel-primary) 24%, var(--pastel-surface));
+  color:            var(--pastel-text);
+}
+
+// Solid semantic accent backgrounds
+.pastel__bg--primary {
+  background-color: var(--pastel-primary);
+  color:            var(--pastel-foreground);
+}
+
+.pastel__bg--secondary {
+  background-color: var(--pastel-secondary);
+  color:            var(--pastel-foreground);
+}
+
+.pastel__bg--success {
+  background-color: color-mix(in srgb, var(--pastel-success) 18%, var(--pastel-surface));
+  color:            var(--pastel-text);
+}
+
+.pastel__bg--warning {
+  background-color: color-mix(in srgb, var(--pastel-warning) 18%, var(--pastel-surface));
+  color:            var(--pastel-text);
+}
+
+.pastel__bg--failure,
+.pastel__bg--error {
+  background-color: color-mix(in srgb, var(--pastel-failure) 18%, var(--pastel-surface));
+  color:            var(--pastel-text);
+}
+
+.pastel__bg--info {
+  background-color: color-mix(in srgb, var(--pastel-info) 18%, var(--pastel-surface));
+  color:            var(--pastel-text);
+}
+
+// Gradient backgrounds (two-tone using primary + secondary)
+.pastel__bg--gradient {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--pastel-primary)   20%, var(--pastel-background)),
+    color-mix(in srgb, var(--pastel-secondary) 15%, var(--pastel-background))
+  );
+  color: var(--pastel-text);
+}
+
+.pastel__bg--gradient-strong {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--pastel-primary)   40%, var(--pastel-surface)),
+    color-mix(in srgb, var(--pastel-secondary) 30%, var(--pastel-surface))
+  );
+  color: var(--pastel-text);
+}
+
+// ─── 2. Raw-palette utilities ─────────────────────────────────────────────────
+// Shades 50–500 only; 600–900 are too dark to be practical as section backgrounds.
+
+$_raw: (
+  'violet': (
+    50:  $violet-50,
+    100: $violet-100,
+    200: $violet-200,
+    300: $violet-300,
+    400: $violet-400,
+    500: $violet-500,
+  ),
+  'indigo': (
+    50:  $indigo-50,
+    100: $indigo-100,
+    200: $indigo-200,
+    300: $indigo-300,
+    400: $indigo-400,
+    500: $indigo-500,
+  ),
+  'blue': (
+    50:  $blue-50,
+    100: $blue-100,
+    200: $blue-200,
+    300: $blue-300,
+    400: $blue-400,
+    500: $blue-500,
+  ),
+  'green': (
+    50:  $green-50,
+    100: $green-100,
+    200: $green-200,
+    300: $green-300,
+    400: $green-400,
+    500: $green-500,
+  ),
+  'yellow': (
+    50:  $yellow-50,
+    100: $yellow-100,
+    200: $yellow-200,
+    300: $yellow-300,
+    400: $yellow-400,
+    500: $yellow-500,
+  ),
+  'orange': (
+    50:  $orange-50,
+    100: $orange-100,
+    200: $orange-200,
+    300: $orange-300,
+    400: $orange-400,
+    500: $orange-500,
+  ),
+  'red': (
+    50:  $red-50,
+    100: $red-100,
+    200: $red-200,
+    300: $red-300,
+    400: $red-400,
+    500: $red-500,
+  ),
+);
+
+@each $hue, $shades in $_raw {
+  @each $shade, $val in $shades {
+    .pastel__bg--#{$hue}-#{$shade} {
+      background-color: #{$val};
+    }
+  }
+}

@@ -1,0 +1,190 @@
+@use '../tokens' as *;
+
+// ─── PastelCSS · Card ─────────────────────────────────────────────────────────
+//
+// A contained surface for grouping related content.
+//
+// HTML (basic):
+//   <div class="pastel__card">
+//     <div class="pastel__card__body">
+//       <h3 class="pastel__card__title">Title</h3>
+//       <p class="pastel__card__text">Description text.</p>
+//     </div>
+//   </div>
+//
+// HTML (full):
+//   <div class="pastel__card">
+//     <img class="pastel__card__image" src="…" alt="…">
+//     <div class="pastel__card__header">
+//       <span class="pastel__card__badge">New</span>
+//     </div>
+//     <div class="pastel__card__body">
+//       <h3 class="pastel__card__title">Card title</h3>
+//       <p class="pastel__card__text">Supporting description text.</p>
+//     </div>
+//     <div class="pastel__card__footer">
+//       <button class="pastel__btn pastel__btn--primary pastel__btn--sm">Action</button>
+//     </div>
+//   </div>
+//
+// Modifiers:
+//   pastel__card--raised     : elevated shadow
+//   pastel__card--flat       : no border, no shadow
+//   pastel__card--tinted     : primary-tinted background
+//   pastel__card--interactive: hover/active lift
+//   pastel__card--horizontal : image left, content right
+//   pastel__card--sm / --lg  : size variants
+
+// ─── Base ─────────────────────────────────────────────────────────────────────
+
+.pastel__card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--pastel-surface);
+  border: $border-width solid var(--pastel-border);
+  border-radius: var(--pastel-radius-lg, #{$radius-lg});
+  overflow: hidden;
+  box-shadow: var(--pastel-shadow-sm, #{$shadow-sm});
+
+  &.pastel__card--raised {
+    box-shadow: var(--pastel-shadow-md, #{$shadow-md});
+  }
+
+  &.pastel__card--flat {
+    border: none;
+    box-shadow: none;
+  }
+
+  &.pastel__card--tinted {
+    background-color: color-mix(in srgb, var(--pastel-primary) 8%, var(--pastel-surface));
+  }
+
+  &.pastel__card--interactive {
+    cursor: pointer;
+    transition:
+      transform    $transition-base,
+      box-shadow   $transition-base;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--pastel-shadow-md, #{$shadow-md});
+    }
+
+    &:active {
+      transform: translateY(0);
+      box-shadow: var(--pastel-shadow-sm, #{$shadow-sm});
+    }
+  }
+
+  &.pastel__card--horizontal {
+    flex-direction: row;
+
+    .pastel__card__image {
+      width: 10rem;
+      flex-shrink: 0;
+      object-fit: cover;
+    }
+  }
+
+  &.pastel__card--sm {
+    border-radius: var(--pastel-radius-md, #{$radius-md});
+
+    .pastel__card__body { padding: $space-3 $space-4; }
+    .pastel__card__footer { padding: $space-3 $space-4; }
+  }
+
+  &.pastel__card--lg {
+    border-radius: var(--pastel-radius-xl, #{$radius-xl});
+
+    .pastel__card__body { padding: $space-8 $space-8; }
+    .pastel__card__footer { padding: $space-5 $space-8; }
+  }
+}
+
+// ─── Image ────────────────────────────────────────────────────────────────────
+
+.pastel__card__image {
+  width: 100%;
+  object-fit: cover;
+  display: block;
+  flex-shrink: 0;
+  max-height: 14rem;
+}
+
+// ─── Header ───────────────────────────────────────────────────────────────────
+
+.pastel__card__header {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-4 $space-5 0;
+}
+
+// ─── Body ─────────────────────────────────────────────────────────────────────
+
+.pastel__card__body {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  flex: 1;
+  padding: $space-5;
+}
+
+// ─── Title ────────────────────────────────────────────────────────────────────
+
+.pastel__card__title {
+  margin: 0;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semi;
+  line-height: $line-height-snug;
+  color: var(--pastel-text);
+}
+
+// ─── Text / description ───────────────────────────────────────────────────────
+
+.pastel__card__text {
+  margin: 0;
+  font-size: $font-size-sm;
+  line-height: $line-height-base;
+  color: var(--pastel-muted);
+}
+
+// ─── Badge ────────────────────────────────────────────────────────────────────
+
+.pastel__card__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: $space-1 $space-2;
+  border-radius: var(--pastel-radius-full, #{$radius-full});
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semi;
+  background-color: color-mix(in srgb, var(--pastel-primary) 18%, transparent);
+  color: var(--pastel-primary-dark);
+}
+
+// ─── Footer ───────────────────────────────────────────────────────────────────
+
+.pastel__card__footer {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-4 $space-5;
+  border-top: $border-width solid var(--pastel-border);
+  flex-wrap: wrap;
+}
+
+// ─── Card group ───────────────────────────────────────────────────────────────
+// <div class="pastel__card-group">…</div>
+// <div class="pastel__card-grid">…</div>
+
+.pastel__card-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-4;
+}
+
+.pastel__card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: $space-6;
+}

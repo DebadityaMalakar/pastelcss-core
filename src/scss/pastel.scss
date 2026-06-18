@@ -1,0 +1,27 @@
+// ─── PastelCSS · Compiler Entry Point ────────────────────────────────────────
+// Order matters: :root tokens → theme overrides → reset → components → utilities.
+
+// ── Foundations ───────────────────────────────────────────────────────────────
+@use 'variables';
+@use 'themes';
+@use 'reset';
+
+// ── Components ────────────────────────────────────────────────────────────────
+@use 'components/background';
+@use 'components/button';
+@use 'components/accordion';
+@use 'components/alerts';
+@use 'components/card';
+@use 'components/modal';
+@use 'components/section';
+@use 'components/table';
+@use 'components/sidebar';
+@use 'components/navbar';
+@use 'components/header';
+@use 'components/footer';
+@use 'components/dropdown';
+@use 'components/gradient-text';
+
+// ── Utilities ─────────────────────────────────────────────────────────────────
+@use 'utilities/typography';
+@use 'utilities/spacing';

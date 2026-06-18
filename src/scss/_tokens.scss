@@ -1,0 +1,5 @@
+// ─── PastelCSS · Tokens Forwarding Index ─────────────────────────────────────
+// Components @use this single file to access all design tokens.
+// @forward makes both _colors.scss and _variables.scss members available.
+@forward 'colors';
+@forward 'variables';

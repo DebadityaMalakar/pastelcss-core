@@ -1,0 +1,145 @@
+@use '../tokens' as *;
+
+// ─── PastelCSS · Spacing Utilities ───────────────────────────────────────────
+//
+// Margin:   .m-{n}  .mt-{n}  .mr-{n}  .mb-{n}  .ml-{n}  .mx-{n}  .my-{n}
+// Padding:  .p-{n}  .pt-{n}  .pr-{n}  .pb-{n}  .pl-{n}  .px-{n}  .py-{n}
+//
+// Scale: 0 1 2 3 4 5 6 8 10 12 16 20 24  (maps to $space-* SCSS vars)
+// Auto:  .m-auto .mx-auto .my-auto .mt-auto .mr-auto .mb-auto .ml-auto
+//
+// Gap:   .gap-{n}  .gap-x-{n}  .gap-y-{n}
+
+$_space-map: (
+  '0':  0,
+  '1':  $space-1,
+  '2':  $space-2,
+  '3':  $space-3,
+  '4':  $space-4,
+  '5':  $space-5,
+  '6':  $space-6,
+  '8':  $space-8,
+  '10': $space-10,
+  '12': $space-12,
+  '16': $space-16,
+  '20': $space-20,
+  '24': $space-24,
+);
+
+// ─── Margin ───────────────────────────────────────────────────────────────────
+
+@each $key, $val in $_space-map {
+  .m-#{$key}  { margin:        #{$val}; }
+  .mt-#{$key} { margin-top:    #{$val}; }
+  .mr-#{$key} { margin-right:  #{$val}; }
+  .mb-#{$key} { margin-bottom: #{$val}; }
+  .ml-#{$key} { margin-left:   #{$val}; }
+  .mx-#{$key} { margin-inline: #{$val}; }
+  .my-#{$key} { margin-block:  #{$val}; }
+}
+
+.m-auto  { margin:        auto; }
+.mt-auto { margin-top:    auto; }
+.mr-auto { margin-right:  auto; }
+.mb-auto { margin-bottom: auto; }
+.ml-auto { margin-left:   auto; }
+.mx-auto { margin-inline: auto; }
+.my-auto { margin-block:  auto; }
+
+// ─── Padding ──────────────────────────────────────────────────────────────────
+
+@each $key, $val in $_space-map {
+  .p-#{$key}  { padding:        #{$val}; }
+  .pt-#{$key} { padding-top:    #{$val}; }
+  .pr-#{$key} { padding-right:  #{$val}; }
+  .pb-#{$key} { padding-bottom: #{$val}; }
+  .pl-#{$key} { padding-left:   #{$val}; }
+  .px-#{$key} { padding-inline: #{$val}; }
+  .py-#{$key} { padding-block:  #{$val}; }
+}
+
+// ─── Gap ──────────────────────────────────────────────────────────────────────
+
+@each $key, $val in $_space-map {
+  .gap-#{$key}   { gap:        #{$val}; }
+  .gap-x-#{$key} { column-gap: #{$val}; }
+  .gap-y-#{$key} { row-gap:    #{$val}; }
+}
+
+// ─── Width / max-width helpers ────────────────────────────────────────────────
+
+.w-full   { width: 100%;  }
+.w-auto   { width: auto;  }
+.h-full   { height: 100%; }
+.h-auto   { height: auto; }
+
+.max-w-sm  { max-width: 24rem; }
+.max-w-md  { max-width: 40rem; }
+.max-w-lg  { max-width: 56rem; }
+.max-w-xl  { max-width: 72rem; }
+.max-w-2xl { max-width: 90rem; }
+.max-w-full{ max-width: 100%;  }
+
+// ─── Display helpers ──────────────────────────────────────────────────────────
+
+.block        { display: block;        }
+.inline       { display: inline;       }
+.inline-block { display: inline-block; }
+.flex         { display: flex;         }
+.inline-flex  { display: inline-flex;  }
+.grid         { display: grid;         }
+.hidden       { display: none;         }
+
+// ─── Flex helpers ─────────────────────────────────────────────────────────────
+
+.flex-row     { flex-direction: row;    }
+.flex-col     { flex-direction: column; }
+.flex-wrap    { flex-wrap: wrap;        }
+.flex-nowrap  { flex-wrap: nowrap;      }
+.flex-1       { flex: 1 1 0%;          }
+.flex-auto    { flex: 1 1 auto;        }
+.flex-none    { flex: none;            }
+.flex-shrink-0{ flex-shrink: 0;        }
+
+.items-start    { align-items: flex-start;    }
+.items-center   { align-items: center;        }
+.items-end      { align-items: flex-end;      }
+.items-stretch  { align-items: stretch;       }
+.justify-start  { justify-content: flex-start;  }
+.justify-center { justify-content: center;      }
+.justify-end    { justify-content: flex-end;    }
+.justify-between{ justify-content: space-between; }
+.justify-around { justify-content: space-around;  }
+
+// ─── Position helpers ─────────────────────────────────────────────────────────
+
+.relative { position: relative; }
+.absolute { position: absolute; }
+.fixed    { position: fixed;    }
+.sticky   { position: sticky;   }
+.static   { position: static;   }
+
+// ─── Overflow helpers ─────────────────────────────────────────────────────────
+
+.overflow-auto   { overflow: auto;    }
+.overflow-hidden { overflow: hidden;  }
+.overflow-scroll { overflow: scroll;  }
+.overflow-visible{ overflow: visible; }
+
+// ─── Border-radius helpers ───────────────────────────────────────────────────
+
+.rounded-none { border-radius: 0; }
+.rounded-xs   { border-radius: var(--pastel-radius-xs,   #{$radius-xs});   }
+.rounded-sm   { border-radius: var(--pastel-radius-sm,   #{$radius-sm});   }
+.rounded-md   { border-radius: var(--pastel-radius-md,   #{$radius-md});   }
+.rounded-lg   { border-radius: var(--pastel-radius-lg,   #{$radius-lg});   }
+.rounded-xl   { border-radius: var(--pastel-radius-xl,   #{$radius-xl});   }
+.rounded-full { border-radius: var(--pastel-radius-full, #{$radius-full}); }
+
+// ─── Shadow helpers ───────────────────────────────────────────────────────────
+
+.shadow-none { box-shadow: none; }
+.shadow-xs   { box-shadow: var(--pastel-shadow-xs, #{$shadow-xs}); }
+.shadow-sm   { box-shadow: var(--pastel-shadow-sm, #{$shadow-sm}); }
+.shadow-md   { box-shadow: var(--pastel-shadow-md, #{$shadow-md}); }
+.shadow-lg   { box-shadow: var(--pastel-shadow-lg, #{$shadow-lg}); }

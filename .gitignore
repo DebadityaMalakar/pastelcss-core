@@ -1,0 +1,31 @@
+# build output — not tracked in git
+dist/
+DOCS/public/
+
+# dependencies
+node_modules/
+DOCS/node_modules/
+DOCS/.vite/
+
+# bun
+bun.lockb
+
+# env & secrets
+.env
+.env.*
+!.env.example
+
+# caches & build artifacts
+.cache/
+*.tsbuildinfo
+coverage/
+*.lcov
+
+# OS
+.DS_Store
+Thumbs.db
+
+# editors
+.idea/
+*.swp
+*.swo

@@ -1,0 +1,87 @@
+@use 'tokens' as *;
+
+// Modern minimal reset
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  tab-size: 4;
+}
+
+body {
+  margin: 0;
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  line-height: $line-height-base;
+  // Use CSS custom properties so the body repaints when [data-pastel-theme] changes.
+  // SCSS compile-time vars are baked to hex at build time and do NOT respond to
+  // runtime theme switches.
+  color:            var(--pastel-text,       #{$color-text});
+  background-color: var(--pastel-background, #{$color-background});
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  // Smooth cross-theme transitions on key properties
+  transition:
+    background-color $transition-base,
+    color            $transition-base,
+    border-color     $transition-base;
+}
+
+img, svg, video, canvas, audio, iframe, embed, object {
+  display: block;
+  max-width: 100%;
+}
+
+p, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0 0 $space-4;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-tight;
+  color: var(--pastel-text, #{$color-text});
+}
+
+p { margin: 0 0 $space-4; }
+
+a {
+  color: var(--pastel-primary, #{$color-primary});
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: opacity $transition-fast;
+
+  &:hover { opacity: 0.75; }
+}
+
+button, input, optgroup, select, textarea {
+  font-family: inherit;
+  font-size: 100%;
+  line-height: inherit;
+  margin: 0;
+}
+
+button, select { text-transform: none; }
+
+button, [type='button'], [type='reset'], [type='submit'] {
+  -webkit-appearance: button;
+  appearance: button;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--pastel-border-focus, #{$color-primary});
+  outline-offset: 3px;
+}
+
+code, kbd, samp, pre {
+  font-family: $font-family-mono;
+  font-size: 0.9em;
+}
+
+pre {
+  margin: 0 0 $space-4;
+  overflow: auto;
+}

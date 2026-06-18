@@ -1,0 +1,173 @@
+PastelCSS Changelog
+===================
+Package:  @pastelcss/core
+Author:   Debaditya Malakar <debadityamalakar@gmail.com>
+Repo:     https://github.com/DebadityaMalakar/pastelcss-core
+Note:     Will not be published to npm until v1.0.0 (stable).
+
+All notable changes are documented here.
+Format loosely follows Keep a Changelog (https://keepachangelog.com).
+
+
+────────────────────────────────────────────────────────────────────────────────
+v0.1.0 — 2026-06-18  [Initial pre-release]
+────────────────────────────────────────────────────────────────────────────────
+
+This is the first public release. The API, class names, and token names are not
+yet stable and may change before v1.0.0.
+
+
+FOUNDATIONS
+-----------
++ Raw VIBGYOR pastel palette — violet, indigo, blue, green, yellow, orange, red
+  50–900 shade scale, Catppuccin-influenced hue angles.
++ Semantic token system (_variables.scss + _tokens.scss):
+    Brand:   --pastel-primary  --pastel-secondary  --pastel-tertiary
+    Surface: --pastel-background  --pastel-surface  --pastel-surface-raised
+             --pastel-text  --pastel-foreground  --pastel-muted  --pastel-inverse
+    State:   --pastel-success  --pastel-warning  --pastel-failure  --pastel-info
+    Special: --pastel-gradient  --pastel-gradient-reverse  --pastel-header-height
+    Border:  --pastel-border  --pastel-border-focus
+    Radius:  --pastel-radius-xs/sm/md/lg/xl/full
+    Shadow:  --pastel-shadow-xs/sm/md/lg  --pastel-shadow-focus
+    Motion:  --pastel-transition-fast/base/slow
++ 7 light themes + 7 dark themes (_themes.scss); each overrides the full token
+  set via data-pastel-theme / data-pastel-mode attributes or class equivalents.
++ Modern minimal CSS reset (_reset.scss).
++ Typography: Inter (default) + Open Sans (fallback) for sans-serif; KodeMono
+  (default) + JetBrains Mono (fallback) for monospace.
+
+
+LAYOUT
+------
++ pastel__page   — flex-column min-height:100vh root wrapper
++ pastel__layout — flex-row content area between header and footer
++ pastel__main   — flex:1 scrollable content column
++ pastel__sidebar — position:sticky, fills calc(100vh - --pastel-header-height)
+  --pastel-header-height set on .pastel__header (default 3.5rem); override in
+  :root to match a custom navbar height.
+
+
+COMPONENTS
+----------
++ Button (_button.scss)
+    Variants: --primary  --secondary  --success  --warning  --failure  --ghost  --link
+    Sizes:    --xs  --sm  (default)  --lg  --xl
+    Shape:    --pill  --square  --icon  --full
+    State:    --loading (CSS spinner via ::after)  disabled / aria-disabled
+    Group:    pastel__btn-group
++ Accordion (_accordion.scss)
+    CSS-only path: <details> / <summary>
+    JS-enhanced path: ARIA roles, animated height, keyboard navigation
+    Modifiers: --joined  --flush  --separate
++ Alert (_alerts.scss)
+    Variants: --info  --success  --warning  --failure
+    Modifiers: --banner  --outline  --dismissing
+    Sub-elements: __icon  __body  __title  __text  __dismiss
++ Card (_card.scss)  [NEW]
+    Sub-elements: __image  __header  __body  __title  __text  __badge  __footer
+    Modifiers: --raised  --flat  --tinted  --interactive  --horizontal  --sm  --lg
+    Helpers: pastel__card-group  pastel__card-grid
++ Modal (_modal.scss)  [NEW]
+    Overlay: pastel__modal-overlay (toggled via aria-hidden)
+    Dialog:  pastel__modal  __header  __title  __close  __body  __footer
+    Sizes: --sm (24rem)  (default 40rem)  --lg (56rem)  --xl (72rem)  --full
++ Section (_section.scss)  [NEW]
+    Sub-elements: __inner  __title  __subtitle  __lead
+    Modifiers: --sm  --lg  --tinted  --raised  --inverse
++ Selection — segmented option picker (_section.scss)  [NEW]
+    pastel__selection  pastel__selection__item
+    Modifiers: --sm  --lg  --full  --pill
+    State: aria-pressed / --active
++ Table (_table.scss)  [NEW]
+    Wrap: pastel__table-wrap (overflow-x: auto + border-radius)
+    Table modifiers: --striped  --hover  --bordered  --compact  --relaxed
+    Column helpers: __col--num  __col--center
+    Row states: __row--active  --muted  --success  --warning  --failure
+    Inline badges: pastel__table__badge  --primary  --success  --warning
+                   --failure  --info
++ Navbar (_navbar.scss)
+    Modifiers: --sticky  --bordered  --transparent
+    Responsive burger menu via pastel__navbar__burger + JS
++ Sidebar (_sidebar.scss)
+    Modifiers: --right  --floating  --collapsed
+    Overlay backdrop: pastel__sidebar__backdrop
++ Header — in-page TOC nav (_header.scss)
+    Modifiers: --sticky  --bordered  --transparent
+    Sub-elements: __brand  __logo  __brand-name  __toc  __toc-list
+                  __toc-link  __actions
++ Footer (_footer.scss)
+    Modifiers: --minimal  --bordered  --surface
+    Sub-elements: __brand  __brand-link  __logo  __brand-name  __tagline
+                  __columns  __col  __col-heading  __links  __link
+                  __bottom  __legal
++ Dropdown (_dropdown.scss) — JS-enhanced listbox
++ Background utilities (_background.scss) — semantic + raw-palette bg classes
++ Gradient text (_gradient-text.scss)
+
+
+UTILITIES
+---------
++ Typography (_typography.scss)  [NEW]
+    Font families: .font-sans  .font-mono
+    Size scale:    .text-xs  .text-sm  .text-base  .text-md  .text-lg
+                   .text-xl  .text-2xl  .text-3xl
+    Weight:        .font-normal  .font-medium  .font-semi  .font-bold
+    Line-height:   .leading-tight  .leading-snug  .leading-base  .leading-loose
+    Alignment:     .text-left  .text-center  .text-right  .text-justify
+    Transform:     .uppercase  .lowercase  .capitalize
+    Style:         .italic  .not-italic
+    Decoration:    .underline  .no-underline  .line-through
+    Tracking:      .tracking-tight/normal/wide/wider/widest
+    Overflow:      .truncate  .break-word  .no-wrap
+    Color:         .text-primary  .text-secondary  .text-tertiary  .text-muted
+                   .text-success  .text-warning  .text-failure  .text-body
+    Numeric:       .tabular-nums
+    Heading helpers: .h1  .h2  .h3  .h4  .h5  .h6
+    Prose container: .prose (blockquote, code, pre, hr styled)
++ Spacing / layout (_spacing.scss)  [NEW]
+    Margin:        .m-{n}  .mt-  .mr-  .mb-  .ml-  .mx-  .my-   (+ -auto)
+    Padding:       .p-{n}  .pt-  .pr-  .pb-  .pl-  .px-  .py-
+    Gap:           .gap-{n}  .gap-x-{n}  .gap-y-{n}
+    Scale: 0 1 2 3 4 5 6 8 10 12 16 20 24  (4px steps)
+    Width:         .w-full  .w-auto  .h-full  .h-auto
+    Max-width:     .max-w-sm/md/lg/xl/2xl/full
+    Display:       .block  .inline  .inline-block  .flex  .inline-flex
+                   .grid  .hidden
+    Flex:          .flex-row  .flex-col  .flex-wrap  .flex-1  .flex-auto
+                   .flex-none  .flex-shrink-0  .items-*  .justify-*
+    Position:      .relative  .absolute  .fixed  .sticky  .static
+    Overflow:      .overflow-auto/hidden/scroll/visible
+    Border-radius: .rounded-none/xs/sm/md/lg/xl/full
+    Shadow:        .shadow-none/xs/sm/md/lg
+
+
+TYPESCRIPT / JS API
+-------------------
++ ESM named exports: accordion · alert · button · dropdown · navbar · sidebar
++ Auto-init side-effect import
++ IIFE shim (window.PastelCSS) for script-tag use
++ TypeScript types: PastelTheme · PastelMode · PastelComponent
+
+
+DOCS SITE
+---------
++ SolidJS + Vite documentation app (DOCS/)
++ Markdown content files: getting-started · themes · accordion · alerts · button
++ DOCS/README.md — contributor guide, component page template, token migration
+  table
+
+
+────────────────────────────────────────────────────────────────────────────────
+Unreleased
+────────────────────────────────────────────────────────────────────────────────
+
++ Update DOCS/content/themes.md, button.md, alerts.md with renamed tokens
++ Add DOCS/content pages for: card · modal · section · selection · table
++ JS implementations for: modal · selection · sidebar (floating mode)
++ Form components: input · textarea · select · checkbox · radio · toggle
++ Badge / chip component
++ Toast / notification component
++ Tooltip component
++ Progress / skeleton components
++ prefers-reduced-motion pass for all transition properties

@@ -1,0 +1,194 @@
+@use '../tokens' as *;
+
+// ─── PastelCSS · Table ────────────────────────────────────────────────────────
+//
+// HTML (basic):
+//   <div class="pastel__table-wrap">
+//     <table class="pastel__table">
+//       <thead>
+//         <tr>
+//           <th scope="col">Name</th>
+//           <th scope="col">Status</th>
+//           <th scope="col" class="pastel__table__col--num">Amount</th>
+//         </tr>
+//       </thead>
+//       <tbody>
+//         <tr>
+//           <td>Alice</td>
+//           <td><span class="pastel__table__badge pastel__table__badge--success">Active</span></td>
+//           <td class="pastel__table__col--num">$120.00</td>
+//         </tr>
+//         <tr class="pastel__table__row--muted">
+//           <td>Bob</td>
+//           <td><span class="pastel__table__badge pastel__table__badge--failure">Inactive</span></td>
+//           <td class="pastel__table__col--num">$0.00</td>
+//         </tr>
+//       </tbody>
+//     </table>
+//   </div>
+//
+// Modifiers on .pastel__table:
+//   pastel__table--striped    : alternating row shading
+//   pastel__table--bordered   : cell borders
+//   pastel__table--compact    : reduced cell padding
+//   pastel__table--relaxed    : increased cell padding
+//   pastel__table--hover      : row hover highlight
+
+// ─── Scroll wrapper ───────────────────────────────────────────────────────────
+
+.pastel__table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: $border-width solid var(--pastel-border);
+  border-radius: var(--pastel-radius-lg, #{$radius-lg});
+}
+
+// ─── Table root ───────────────────────────────────────────────────────────────
+
+.pastel__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: $font-size-sm;
+  color: var(--pastel-text);
+  background-color: var(--pastel-surface);
+
+  // Striped
+  &.pastel__table--striped tbody tr:nth-child(even) {
+    background-color: color-mix(in srgb, var(--pastel-primary) 5%, var(--pastel-surface));
+  }
+
+  // Hover
+  &.pastel__table--hover tbody tr:hover {
+    background-color: color-mix(in srgb, var(--pastel-primary) 8%, var(--pastel-surface));
+  }
+
+  // Bordered
+  &.pastel__table--bordered th,
+  &.pastel__table--bordered td {
+    border: $border-width solid var(--pastel-border);
+  }
+
+  // Compact
+  &.pastel__table--compact th,
+  &.pastel__table--compact td {
+    padding: $space-2 $space-3;
+  }
+
+  // Relaxed
+  &.pastel__table--relaxed th,
+  &.pastel__table--relaxed td {
+    padding: $space-4 $space-6;
+  }
+}
+
+// ─── Header ───────────────────────────────────────────────────────────────────
+
+.pastel__table thead {
+  background-color: var(--pastel-surface-raised);
+  border-bottom: $border-width-md solid var(--pastel-border);
+}
+
+.pastel__table th {
+  padding: $space-3 $space-4;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-bold;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pastel-muted);
+  text-align: left;
+  white-space: nowrap;
+}
+
+// ─── Body ─────────────────────────────────────────────────────────────────────
+
+.pastel__table td {
+  padding: $space-3 $space-4;
+  border-bottom: $border-width solid var(--pastel-border);
+  vertical-align: middle;
+  line-height: $line-height-snug;
+}
+
+.pastel__table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+// ─── Column alignment ─────────────────────────────────────────────────────────
+
+.pastel__table__col--num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.pastel__table__col--center { text-align: center; }
+
+// ─── Row states ───────────────────────────────────────────────────────────────
+
+.pastel__table__row--active {
+  background-color: color-mix(in srgb, var(--pastel-primary) 12%, var(--pastel-surface));
+}
+
+.pastel__table__row--muted {
+  opacity: 0.55;
+}
+
+.pastel__table__row--success {
+  background-color: color-mix(in srgb, #{$green-300} 12%, var(--pastel-surface));
+}
+
+.pastel__table__row--warning {
+  background-color: color-mix(in srgb, #{$yellow-300} 16%, var(--pastel-surface));
+}
+
+.pastel__table__row--failure {
+  background-color: color-mix(in srgb, #{$red-300} 12%, var(--pastel-surface));
+}
+
+// ─── Inline badge ─────────────────────────────────────────────────────────────
+
+.pastel__table__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px $space-2;
+  border-radius: var(--pastel-radius-full, #{$radius-full});
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semi;
+  white-space: nowrap;
+
+  &.pastel__table__badge--success {
+    background-color: color-mix(in srgb, #{$green-300} 22%, transparent);
+    color: $green-700;
+  }
+
+  &.pastel__table__badge--warning {
+    background-color: color-mix(in srgb, #{$yellow-300} 30%, transparent);
+    color: $yellow-700;
+  }
+
+  &.pastel__table__badge--failure,
+  &.pastel__table__badge--error {
+    background-color: color-mix(in srgb, #{$red-300} 22%, transparent);
+    color: $red-700;
+  }
+
+  &.pastel__table__badge--info {
+    background-color: color-mix(in srgb, #{$blue-300} 22%, transparent);
+    color: $blue-700;
+  }
+
+  &.pastel__table__badge--primary {
+    background-color: color-mix(in srgb, var(--pastel-primary) 20%, transparent);
+    color: var(--pastel-primary-dark);
+  }
+}
+
+// ─── Footer ───────────────────────────────────────────────────────────────────
+
+.pastel__table tfoot {
+  border-top: $border-width-md solid var(--pastel-border);
+  background-color: var(--pastel-surface-raised);
+
+  td, th {
+    padding: $space-3 $space-4;
+    font-weight: $font-weight-semi;
+  }
+}

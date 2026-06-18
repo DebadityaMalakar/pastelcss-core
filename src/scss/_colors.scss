@@ -1,0 +1,114 @@
+// ─── PastelCSS · VIBGYOR Raw Palette ─────────────────────────────────────────
+// Palette philosophy (Catppuccin-influenced):
+//   • 300 = hero pastel — high chroma, enough lightness to pop. NOT washed out.
+//     Inspired by Catppuccin Mocha accent values for each hue.
+//   • 50–200 = light tints (bg, surface, raised-surface)
+//   • 400–700 = richer mid-range (hover, pressed, borders)
+//   • 800–900 = WCAG-safe dark text (≥4.5:1 on their 50 bg)
+//   • 100 = light text on dark-mode surfaces (≥14:1 on 900-range bgs)
+//
+// Key upgrades over a generic pastel scale:
+//   • Yellow shifted from lime (hue 55°) → warm amber-gold (hue ~42°)
+//   • Green hero is a rich teal-mint, not washed-out white-mint
+//   • Blue hero is cornflower/sky, not pale near-cyan
+//   • Red hero is rose-red (Catppuccin Red family), not baby pink
+//   • Violet/Indigo carry warmer hue angles for depth
+
+// ── Violet ───────────────────────────────────────────────────────────────────
+$violet-50:   #FAF7FF;
+$violet-100:  #EFE3FF;
+$violet-200:  #DBBFFF;
+$violet-300:  #C8A8FD; // hero — Catppuccin Mauve-inspired, rich warm purple
+$violet-400:  #A880F9;
+$violet-500:  #8854EE;
+$violet-600:  #6B30CC;
+$violet-700:  #511AA8;
+$violet-800:  #370E7A;
+$violet-900:  #1F0648; // dark text on light bg
+
+// ── Indigo ───────────────────────────────────────────────────────────────────
+$indigo-50:   #F3F5FF;
+$indigo-100:  #E1E6FF;
+$indigo-200:  #C2CAFF;
+$indigo-300:  #9DAEFF; // hero — rich periwinkle (Catppuccin Lavender family)
+$indigo-400:  #7088FF;
+$indigo-500:  #4664F0;
+$indigo-600:  #2840C8;
+$indigo-700:  #1628A0;
+$indigo-800:  #0C1878;
+$indigo-900:  #060C4A; // dark text on light bg
+
+// ── Blue ─────────────────────────────────────────────────────────────────────
+$blue-50:     #EEF6FF;
+$blue-100:    #D4E9FE;
+$blue-200:    #A8D0FC;
+$blue-300:    #89B8FA; // hero — sky/cornflower (Catppuccin Blue-inspired)
+$blue-400:    #569BF7;
+$blue-500:    #2878EC;
+$blue-600:    #145FC0;
+$blue-700:    #0A4490;
+$blue-800:    #072D62;
+$blue-900:    #031838; // dark text on light bg
+
+// ── Green ─────────────────────────────────────────────────────────────────────
+$green-50:    #EDFFF8;
+$green-100:   #C8F5E8;
+$green-200:   #98EAD0;
+$green-300:   #79D9AD; // hero — rich mint-teal (Catppuccin Teal/Green family)
+$green-400:   #4CC490;
+$green-500:   #24A070;
+$green-600:   #137C54;
+$green-700:   #095A3C;
+$green-800:   #043B27;
+$green-900:   #022214; // dark text on light bg
+
+// ── Yellow ────────────────────────────────────────────────────────────────────
+$yellow-50:   #FFFCF0;
+$yellow-100:  #FEF4D2;
+$yellow-200:  #FBE8A6;
+$yellow-300:  #F7D87A; // hero — warm amber-gold (Catppuccin Yellow-inspired)
+$yellow-400:  #F0C040; // hue 42° replaces the old lime-yellow hue 55°
+$yellow-500:  #D4990E;
+$yellow-600:  #A8760A;
+$yellow-700:  #7C5406;
+$yellow-800:  #503400;
+$yellow-900:  #301C00; // dark text on light bg
+
+// ── Orange ────────────────────────────────────────────────────────────────────
+$orange-50:   #FFF8F2;
+$orange-100:  #FEE9D4;
+$orange-200:  #FDCEA8;
+$orange-300:  #F9AA78; // hero — warm peach (Catppuccin Peach-inspired)
+$orange-400:  #F58446;
+$orange-500:  #E05E18;
+$orange-600:  #B4420C;
+$orange-700:  #882C06;
+$orange-800:  #5C1A02;
+$orange-900:  #340A00; // dark text on light bg
+
+// ── Red ───────────────────────────────────────────────────────────────────────
+$red-50:      #FFF0F3;
+$red-100:     #FFD8E4;
+$red-200:     #FFADC5;
+$red-300:     #F58BA8; // hero — rose-red (Catppuccin Red-inspired)
+$red-400:     #EC5A83;
+$red-500:     #D02A5C;
+$red-600:     #A81446;
+$red-700:     #800832;
+$red-800:     #54021F;
+$red-900:     #2E000E; // dark text on light bg
+
+// ── Neutral ───────────────────────────────────────────────────────────────────
+// Consistently purple-tinted grays — aligned with Catppuccin's hue-infused neutrals.
+// Keeps the framework feeling cohesive rather than generic cool-gray.
+$neutral-0:   #FFFFFF;
+$neutral-50:  #FDFCFF;
+$neutral-100: #F4F1FA;
+$neutral-200: #E5E0F0;
+$neutral-300: #CBC4E0;
+$neutral-400: #A89DC8;
+$neutral-500: #8278A8;
+$neutral-600: #5C5280;
+$neutral-700: #403860;
+$neutral-800: #2A2240;
+$neutral-900: #17102C;

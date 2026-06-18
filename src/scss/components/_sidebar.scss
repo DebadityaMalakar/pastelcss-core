@@ -1,0 +1,255 @@
+@use '../tokens' as *;
+
+// ─── PastelCSS · Sidebar ──────────────────────────────────────────────────────
+//
+// A vertical navigation panel, collapsible on narrow viewports.
+// Works CSS-only for static layouts; add data-pastel-sidebar for JS collapse.
+//
+// HTML (static):
+//   <aside class="pastel__sidebar" aria-label="Site navigation">
+//     <nav class="pastel__sidebar__nav">
+//       <div class="pastel__sidebar__section">
+//         <span class="pastel__sidebar__heading">Components</span>
+//         <ul class="pastel__sidebar__list">
+//           <li><a class="pastel__sidebar__link pastel__sidebar__link--active"
+//                  href="/components/button" aria-current="page">Button</a></li>
+//           <li><a class="pastel__sidebar__link" href="/components/accordion">Accordion</a></li>
+//         </ul>
+//       </div>
+//     </nav>
+//   </aside>
+//
+// HTML (collapsible, JS-enhanced):
+//   <aside class="pastel__sidebar" data-pastel-sidebar aria-label="Site navigation">
+//     <!-- same inner structure -->
+//   </aside>
+//   <button class="pastel__sidebar__toggle pastel__btn pastel__btn--ghost pastel__btn--icon"
+//           aria-expanded="false"
+//           aria-controls="sidebar-id"
+//           aria-label="Toggle navigation">
+//     ☰
+//   </button>
+//
+// Modifiers:
+//   pastel__sidebar--right     : dock to right instead of left
+//   pastel__sidebar--floating  : overlay mode (position: fixed)
+//   pastel__sidebar--collapsed : hidden state (managed by JS or forced via class)
+
+// ─── Page layout wrappers ─────────────────────────────────────────────────────
+// Use pastel__page on <body> (or a root wrapper), pastel__layout for the
+// horizontal flex row that contains sidebar + main, pastel__main for the
+// scrollable content area.
+//
+// HTML skeleton:
+//   <body class="pastel__page">
+//     <header class="pastel__header pastel__header--sticky">…</header>
+//     <div class="pastel__layout">
+//       <aside class="pastel__sidebar">…</aside>
+//       <main class="pastel__main">…</main>
+//     </div>
+//     <footer class="pastel__footer">…</footer>
+//   </body>
+
+.pastel__page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.pastel__layout {
+  display: flex;
+  flex: 1 1 auto;
+}
+
+.pastel__main {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-y: auto;
+}
+
+// ─── Layout ───────────────────────────────────────────────────────────────────
+
+.pastel__sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 16rem;
+  padding: $space-6 0;
+  background-color: var(--pastel-surface);
+  border-right: $border-width solid var(--pastel-border);
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex-shrink: 0;
+  // Sticky: anchors below the navbar/header and fills the remaining viewport height.
+  // --pastel-header-height is set on .pastel__header; fall back to the default 3.5rem.
+  position: sticky;
+  top: var(--pastel-header-height, 3.5rem);
+  height: calc(100vh - var(--pastel-header-height, 3.5rem));
+  align-self: flex-start;
+  transition:
+    transform  $transition-base,
+    width      $transition-base,
+    opacity    $transition-base;
+
+  &.pastel__sidebar--right {
+    border-right: none;
+    border-left: $border-width solid var(--pastel-border);
+  }
+
+  // Floating / overlay mode
+  &.pastel__sidebar--floating {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: $z-modal;
+    width: 18rem;
+    box-shadow: var(--pastel-shadow-md, #{$shadow-md});
+
+    &.pastel__sidebar--right {
+      inset: 0 0 0 auto;
+    }
+  }
+
+  // Collapsed
+  &.pastel__sidebar--collapsed,
+  &[aria-hidden="true"] {
+    transform: translateX(-100%);
+    pointer-events: none;
+
+    &.pastel__sidebar--right {
+      transform: translateX(100%);
+    }
+  }
+}
+
+// ─── Nav container ────────────────────────────────────────────────────────────
+
+.pastel__sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+  flex: 1;
+  padding: 0 $space-4;
+}
+
+// ─── Section ─────────────────────────────────────────────────────────────────
+
+.pastel__sidebar__section {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+}
+
+// ─── Section heading ─────────────────────────────────────────────────────────
+
+.pastel__sidebar__heading {
+  display: block;
+  padding: $space-2 $space-3;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pastel-muted);
+}
+
+// ─── List ─────────────────────────────────────────────────────────────────────
+
+.pastel__sidebar__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+// ─── Link ─────────────────────────────────────────────────────────────────────
+
+.pastel__sidebar__link {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-2 $space-3;
+  border-radius: var(--pastel-radius-md, #{$radius-md});
+  font-size: $font-size-sm;
+  font-weight: $font-weight-normal;
+  color: var(--pastel-muted);
+  text-decoration: none;
+  transition:
+    background-color $transition-fast,
+    color            $transition-fast;
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--pastel-primary) 10%, transparent);
+    color: var(--pastel-text);
+  }
+
+  // Active / current page
+  &.pastel__sidebar__link--active,
+  &[aria-current="page"] {
+    background-color: color-mix(in srgb, var(--pastel-primary) 18%, transparent);
+    color: var(--pastel-primary-dark);
+    font-weight: $font-weight-medium;
+  }
+
+  // WCAG 2.4.11 focus ring
+  &:focus-visible {
+    outline: 2px solid var(--pastel-border-focus);
+    outline-offset: 1px;
+  }
+
+  // Nested sub-item indent
+  .pastel__sidebar__list .pastel__sidebar__list & {
+    padding-left: $space-8;
+    font-size: $font-size-xs;
+  }
+}
+
+// ─── Link icon slot ───────────────────────────────────────────────────────────
+
+.pastel__sidebar__link-icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  opacity: 0.7;
+
+  .pastel__sidebar__link--active &,
+  .pastel__sidebar__link[aria-current="page"] & {
+    opacity: 1;
+  }
+}
+
+// ─── Divider ─────────────────────────────────────────────────────────────────
+
+.pastel__sidebar__divider {
+  height: $border-width;
+  background-color: var(--pastel-border);
+  margin: $space-3 $space-3;
+  border: none;
+}
+
+// ─── Toggle button (external, placed in layout) ───────────────────────────────
+// The toggle sits outside the sidebar in the page header.
+// pastel__sidebar__toggle is a style hint only — layout is up to the consumer.
+
+.pastel__sidebar__toggle {
+  // Inherits from pastel__btn, just adds layout notes
+  display: inline-flex;
+}
+
+// ─── Overlay backdrop (floating mode) ────────────────────────────────────────
+
+.pastel__sidebar__backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba($neutral-900, 0.4);
+  z-index: calc(#{$z-modal} - 1);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity $transition-base;
+
+  &.pastel__sidebar__backdrop--visible {
+    opacity: 1;
+    pointer-events: all;
+  }
+}

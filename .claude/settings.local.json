@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm init *)",
+      "PowerShell(Get-Command node, npm -ErrorAction SilentlyContinue)",
+      "PowerShell(Get-ChildItem \"e:\\\\PastelCSS\\\\dist\" | Select-Object Name, @{n='Size';e={[math]::Round\\($_.Length/1KB,1\\)}})",
+      "Bash(bun run *)",
+      "Bash(bun x *)"
+    ]
+  }
+}

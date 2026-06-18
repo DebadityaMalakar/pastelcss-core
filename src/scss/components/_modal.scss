@@ -1,0 +1,149 @@
+@use '../tokens' as *;
+
+// ─── PastelCSS · Modal ────────────────────────────────────────────────────────
+//
+// Focus-trapped dialog overlay. JS required for open/close/focus management.
+//
+// HTML:
+//   <div class="pastel__modal-overlay" data-pastel-modal-overlay aria-hidden="true">
+//     <div class="pastel__modal"
+//          role="dialog"
+//          aria-modal="true"
+//          aria-labelledby="modal-title"
+//          tabindex="-1">
+//
+//       <div class="pastel__modal__header">
+//         <h2 class="pastel__modal__title" id="modal-title">Dialog title</h2>
+//         <button class="pastel__modal__close pastel__btn pastel__btn--ghost pastel__btn--icon"
+//                 aria-label="Close dialog"
+//                 data-pastel-modal-close>
+//           <span aria-hidden="true">&#xd7;</span>
+//         </button>
+//       </div>
+//
+//       <div class="pastel__modal__body">
+//         <p>Dialog content here.</p>
+//       </div>
+//
+//       <div class="pastel__modal__footer">
+//         <button class="pastel__btn pastel__btn--ghost" data-pastel-modal-close>Cancel</button>
+//         <button class="pastel__btn pastel__btn--primary">Confirm</button>
+//       </div>
+//     </div>
+//   </div>
+//
+// Show/hide: toggle aria-hidden="true/false" on .pastel__modal-overlay
+//            and aria-hidden on body descendants as needed for focus trapping.
+//
+// Sizes:
+//   pastel__modal--sm   : 24rem max-width
+//   pastel__modal--lg   : 56rem max-width
+//   pastel__modal--xl   : 72rem max-width
+//   pastel__modal--full : full viewport (minus safe-area)
+
+// ─── Overlay ──────────────────────────────────────────────────────────────────
+
+.pastel__modal-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $space-4;
+  background-color: rgba($neutral-900, 0.5);
+  backdrop-filter: blur(2px);
+  z-index: $z-modal;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity $transition-base;
+
+  &[aria-hidden="false"],
+  &.pastel__modal-overlay--open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+// ─── Dialog ───────────────────────────────────────────────────────────────────
+
+.pastel__modal {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 40rem;
+  max-height: calc(100dvh - #{$space-16});
+  background-color: var(--pastel-surface);
+  border: $border-width solid var(--pastel-border);
+  border-radius: var(--pastel-radius-xl, #{$radius-xl});
+  box-shadow: var(--pastel-shadow-lg, #{$shadow-lg});
+  overflow: hidden;
+  transform: translateY($space-4) scale(0.97);
+  transition:
+    transform $transition-base,
+    opacity   $transition-base;
+
+  .pastel__modal-overlay[aria-hidden="false"] &,
+  .pastel__modal-overlay--open & {
+    transform: none;
+  }
+
+  // Size modifiers
+  &.pastel__modal--sm  { max-width: 24rem; }
+  &.pastel__modal--lg  { max-width: 56rem; }
+  &.pastel__modal--xl  { max-width: 72rem; }
+  &.pastel__modal--full {
+    max-width: none;
+    width: calc(100vw - #{$space-8});
+    max-height: calc(100dvh - #{$space-8});
+    border-radius: var(--pastel-radius-lg, #{$radius-lg});
+  }
+}
+
+// ─── Header ───────────────────────────────────────────────────────────────────
+
+.pastel__modal__header {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-5 $space-6;
+  border-bottom: $border-width solid var(--pastel-border);
+  flex-shrink: 0;
+}
+
+.pastel__modal__title {
+  flex: 1;
+  margin: 0;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semi;
+  line-height: $line-height-snug;
+  color: var(--pastel-text);
+}
+
+.pastel__modal__close {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+// ─── Body ─────────────────────────────────────────────────────────────────────
+
+.pastel__modal__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: $space-6;
+  font-size: $font-size-sm;
+  line-height: $line-height-base;
+  color: var(--pastel-text);
+}
+
+// ─── Footer ───────────────────────────────────────────────────────────────────
+
+.pastel__modal__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: $space-3;
+  padding: $space-4 $space-6;
+  border-top: $border-width solid var(--pastel-border);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}

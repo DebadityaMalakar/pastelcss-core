@@ -1,0 +1,139 @@
+@use '../tokens' as *;
+@use 'sass:map';
+
+// ─── PastelCSS · Gradient Text ───────────────────────────────────────────────
+// 294 gradient-text utilities: 7 colors × 6 other colors × 7 shades.
+//
+// Usage:
+//   <span class="pastel__gradient-text pastel__gradient-text--violet-orange--300">
+//     Gorgeous text
+//   </span>
+//
+// Direction — override with a modifier class:
+//   pastel__gradient-text--to-r    (→ default, 90deg)
+//   pastel__gradient-text--to-br   (↘ 135deg)
+//   pastel__gradient-text--to-b    (↓ 180deg)
+//   pastel__gradient-text--to-tr   (↗ 45deg)
+//   pastel__gradient-text--radial  (radial from centre)
+//
+// Or override the custom property directly:
+//   style="--pastel-grad-angle: 200deg"
+//
+// Shades available: 100 200 300 400 500 600 700
+// 300 is the recommended "hero" level.
+
+// ─── Base class ──────────────────────────────────────────────────────────────
+.pastel__gradient-text {
+  --pastel-grad-angle: 90deg;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  // block-level elements paint the full width; inline-block sizes to content
+  display: inline-block;
+}
+
+// ─── Direction modifiers ─────────────────────────────────────────────────────
+.pastel__gradient-text--to-r  { --pastel-grad-angle: 90deg;  }
+.pastel__gradient-text--to-br { --pastel-grad-angle: 135deg; }
+.pastel__gradient-text--to-b  { --pastel-grad-angle: 180deg; }
+.pastel__gradient-text--to-tr { --pastel-grad-angle: 45deg;  }
+.pastel__gradient-text--radial {
+  background-image: none; // will be re-set by the color modifier below
+}
+
+// ─── Palette map ─────────────────────────────────────────────────────────────
+// Shades 100–700 only: 50/800/900 are bg/dark-text tokens, not hero colors.
+$_p: (
+  'violet': (
+    100: $violet-100,
+    200: $violet-200,
+    300: $violet-300,
+    400: $violet-400,
+    500: $violet-500,
+    600: $violet-600,
+    700: $violet-700,
+  ),
+  'indigo': (
+    100: $indigo-100,
+    200: $indigo-200,
+    300: $indigo-300,
+    400: $indigo-400,
+    500: $indigo-500,
+    600: $indigo-600,
+    700: $indigo-700,
+  ),
+  'blue': (
+    100: $blue-100,
+    200: $blue-200,
+    300: $blue-300,
+    400: $blue-400,
+    500: $blue-500,
+    600: $blue-600,
+    700: $blue-700,
+  ),
+  'green': (
+    100: $green-100,
+    200: $green-200,
+    300: $green-300,
+    400: $green-400,
+    500: $green-500,
+    600: $green-600,
+    700: $green-700,
+  ),
+  'yellow': (
+    100: $yellow-100,
+    200: $yellow-200,
+    300: $yellow-300,
+    400: $yellow-400,
+    500: $yellow-500,
+    600: $yellow-600,
+    700: $yellow-700,
+  ),
+  'orange': (
+    100: $orange-100,
+    200: $orange-200,
+    300: $orange-300,
+    400: $orange-400,
+    500: $orange-500,
+    600: $orange-600,
+    700: $orange-700,
+  ),
+  'red': (
+    100: $red-100,
+    200: $red-200,
+    300: $red-300,
+    400: $red-400,
+    500: $red-500,
+    600: $red-600,
+    700: $red-700,
+  ),
+);
+
+$_names:  ('violet', 'indigo', 'blue', 'green', 'yellow', 'orange', 'red');
+$_shades: (100, 200, 300, 400, 500, 600, 700);
+
+// ─── 294 gradient classes (7 × 6 × 7) ───────────────────────────────────────
+// Class:   .pastel__gradient-text--{from}-{to}--{shade}
+// Example: .pastel__gradient-text--violet-orange--300
+//          .pastel__gradient-text--blue-red--500
+
+@each $from in $_names {
+  @each $to in $_names {
+    @if $from != $to {
+      @each $shade in $_shades {
+        $a: map.get(map.get($_p, $from), $shade);
+        $b: map.get(map.get($_p, $to),   $shade);
+
+        .pastel__gradient-text--#{$from}-#{$to}--#{$shade} {
+          background-image: linear-gradient(var(--pastel-grad-angle), #{$a}, #{$b});
+        }
+
+        // Radial variant: colour modifier works alongside --radial direction
+        .pastel__gradient-text--radial.pastel__gradient-text--#{$from}-#{$to}--#{$shade} {
+          background-image: radial-gradient(ellipse at center, #{$a}, #{$b});
+        }
+      }
+    }
+  }
+}

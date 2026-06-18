@@ -1,0 +1,188 @@
+@use '../tokens' as *;
+
+// ─── PastelCSS · Button ───────────────────────────────────────────────────────
+//
+// ARIA guidance:
+//   - Use <button> for actions; <a href> for navigation.
+//   - Add aria-label when the button has no visible text (icon-only).
+//   - Add aria-pressed="true/false" for toggle buttons.
+//   - Add aria-busy="true" + aria-label="Loading…" for loading state.
+//   - Add aria-disabled="true" AND disabled attr for disabled state.
+//
+// HTML examples:
+//   <button class="pastel__btn pastel__btn--primary">Save</button>
+//   <button class="pastel__btn pastel__btn--primary pastel__btn--lg">Save</button>
+//   <button class="pastel__btn pastel__btn--ghost pastel__btn--icon" aria-label="Close">×</button>
+//   <button class="pastel__btn pastel__btn--primary pastel__btn--loading" aria-busy="true" aria-label="Saving…">Save</button>
+
+// ─── Base ─────────────────────────────────────────────────────────────────────
+.pastel__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pastel-space-2, #{$space-2});
+  padding: $space-2 $space-5;
+  font-family: $font-family-base;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  vertical-align: middle;
+  border: $border-width solid transparent;
+  border-radius: var(--pastel-radius-md, #{$radius-md});
+  cursor: pointer;
+  user-select: none;
+  background-color: transparent;
+  color: var(--pastel-text);
+  transition:
+    background-color var(--pastel-transition-fast, #{$transition-fast}),
+    border-color     var(--pastel-transition-fast, #{$transition-fast}),
+    box-shadow       var(--pastel-transition-fast, #{$transition-fast}),
+    opacity          var(--pastel-transition-fast, #{$transition-fast});
+
+  // WCAG 2.4.11 — visible focus indicator
+  &:focus-visible {
+    outline: 2px solid var(--pastel-border-focus);
+    outline-offset: 2px;
+    box-shadow: var(--pastel-shadow-focus);
+  }
+
+  // Disabled — covers both disabled attr and aria-disabled
+  &:disabled,
+  &[aria-disabled="true"] {
+    opacity: 0.45;
+    pointer-events: none;
+    cursor: not-allowed;
+  }
+
+  // Loading state — spinner via pseudo-element, no layout shift
+  &.pastel__btn--loading {
+    pointer-events: none;
+    position: relative;
+
+    &::after {
+      content: '';
+      display: inline-block;
+      width: 0.9em;
+      height: 0.9em;
+      border: 2px solid currentColor;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: pastel-spin 0.7s linear infinite;
+    }
+  }
+}
+
+@keyframes pastel-spin {
+  to { transform: rotate(360deg); }
+}
+
+// ─── Variants ────────────────────────────────────────────────────────────────
+
+.pastel__btn--primary {
+  background-color: var(--pastel-primary);
+  color: var(--pastel-foreground);
+
+  &:hover:not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--pastel-primary-dark);
+  }
+}
+
+.pastel__btn--secondary {
+  background-color: var(--pastel-secondary);
+  color: var(--pastel-foreground);
+
+  &:hover:not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--pastel-secondary-dark);
+  }
+}
+
+.pastel__btn--success {
+  background-color: var(--pastel-success);
+  color: $green-900;
+
+  &:hover:not(:disabled):not([aria-disabled="true"]) {
+    background-color: $green-400;
+  }
+}
+
+.pastel__btn--warning {
+  background-color: var(--pastel-warning);
+  color: $yellow-900;
+
+  &:hover:not(:disabled):not([aria-disabled="true"]) {
+    background-color: $yellow-400;
+  }
+}
+
+.pastel__btn--failure,
+.pastel__btn--error {
+  background-color: var(--pastel-failure);
+  color: $red-900;
+
+  &:hover:not(:disabled):not([aria-disabled="true"]) {
+    background-color: $red-500;
+  }
+}
+
+.pastel__btn--ghost {
+  border-color: var(--pastel-border);
+  color: var(--pastel-text);
+
+  &:hover:not(:disabled):not([aria-disabled="true"]) {
+    background-color: color-mix(in srgb, var(--pastel-primary) 12%, transparent);
+    border-color: var(--pastel-primary);
+  }
+}
+
+.pastel__btn--link {
+  padding-inline: 0;
+  color: var(--pastel-primary-dark);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+
+  &:hover:not(:disabled):not([aria-disabled="true"]) {
+    color: var(--pastel-primary-dark);
+    opacity: 0.8;
+  }
+}
+
+// ─── Sizes ───────────────────────────────────────────────────────────────────
+
+.pastel__btn--xs  { padding: $space-1 $space-3;  font-size: $font-size-xs;  border-radius: $radius-sm; }
+.pastel__btn--sm  { padding: $space-2 $space-4;  font-size: $font-size-sm; }
+.pastel__btn--lg  { padding: $space-3 $space-6;  font-size: $font-size-md; }
+.pastel__btn--xl  { padding: $space-4 $space-8;  font-size: $font-size-lg;  border-radius: $radius-lg; }
+
+.pastel__btn--full { width: 100%; }
+
+// ─── Shape modifiers ─────────────────────────────────────────────────────────
+
+.pastel__btn--pill   { border-radius: var(--pastel-radius-full, #{$radius-full}); }
+.pastel__btn--square { border-radius: var(--pastel-radius-sm, #{$radius-sm}); }
+
+// Icon-only: equal padding on all sides
+.pastel__btn--icon {
+  padding: $space-2;
+  aspect-ratio: 1;
+
+  &.pastel__btn--sm  { padding: $space-2; }
+  &.pastel__btn--lg  { padding: $space-3; }
+}
+
+// ─── Button group ────────────────────────────────────────────────────────────
+// <div class="pastel__btn-group" role="group" aria-label="Actions">
+.pastel__btn-group {
+  display: inline-flex;
+
+  > .pastel__btn {
+    border-radius: 0;
+
+    &:first-child { border-radius: $radius-md 0 0 $radius-md; }
+    &:last-child  { border-radius: 0 $radius-md $radius-md 0; }
+
+    &:not(:first-child) { margin-inline-start: -$border-width; }
+    &:focus-visible { z-index: $z-raised; }
+  }
+}

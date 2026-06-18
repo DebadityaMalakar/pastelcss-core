@@ -1,0 +1,180 @@
+@use '../tokens' as *;
+
+// ─── PastelCSS · Section + Selection ─────────────────────────────────────────
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// SECTION — page-level content block
+// ═══════════════════════════════════════════════════════════════════════════════
+//
+// HTML:
+//   <section class="pastel__section">
+//     <div class="pastel__section__inner">
+//       <h2 class="pastel__section__title">Section heading</h2>
+//       <p class="pastel__section__lead">Supporting paragraph.</p>
+//       <!-- content -->
+//     </div>
+//   </section>
+//
+// Modifiers:
+//   pastel__section--sm      : reduced vertical padding
+//   pastel__section--lg      : generous vertical padding
+//   pastel__section--tinted  : light primary-tinted background
+//   pastel__section--inverse : dark/inverse background (uses --pastel-inverse)
+//   pastel__section--raised  : surface-raised background
+
+.pastel__section {
+  width: 100%;
+  padding: $space-16 $space-6;
+
+  &.pastel__section--sm  { padding: $space-8  $space-6; }
+  &.pastel__section--lg  { padding: $space-24 $space-6; }
+
+  &.pastel__section--raised {
+    background-color: var(--pastel-surface-raised);
+  }
+
+  &.pastel__section--tinted {
+    background-color: color-mix(in srgb, var(--pastel-primary) 8%, var(--pastel-surface));
+  }
+
+  &.pastel__section--inverse {
+    background-color: var(--pastel-inverse);
+    color: var(--pastel-foreground);
+
+    // Flip muted inside inverse sections
+    .pastel__section__lead,
+    .pastel__section__subtitle {
+      color: color-mix(in srgb, var(--pastel-foreground) 70%, transparent);
+    }
+  }
+}
+
+.pastel__section__inner {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.pastel__section__title {
+  margin: 0 0 $space-4;
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-tight;
+}
+
+.pastel__section__subtitle {
+  display: block;
+  margin-bottom: $space-2;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-bold;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pastel-primary-dark);
+}
+
+.pastel__section__lead {
+  margin: 0 0 $space-8;
+  font-size: $font-size-md;
+  line-height: $line-height-loose;
+  color: var(--pastel-muted);
+  max-width: 48rem;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// SELECTION — segmented option picker
+// ═══════════════════════════════════════════════════════════════════════════════
+//
+// HTML:
+//   <div class="pastel__selection" role="group" aria-label="View mode">
+//     <button class="pastel__selection__item pastel__selection__item--active"
+//             aria-pressed="true">List</button>
+//     <button class="pastel__selection__item"
+//             aria-pressed="false">Grid</button>
+//     <button class="pastel__selection__item"
+//             aria-pressed="false">Table</button>
+//   </div>
+//
+// Modifiers:
+//   pastel__selection--sm    : compact size
+//   pastel__selection--lg    : large size
+//   pastel__selection--full  : stretches to container width
+//   pastel__selection--pill  : fully rounded
+
+.pastel__selection {
+  display: inline-flex;
+  align-items: stretch;
+  background-color: var(--pastel-surface-raised);
+  border: $border-width solid var(--pastel-border);
+  border-radius: var(--pastel-radius-md, #{$radius-md});
+  padding: 3px;
+  gap: 2px;
+
+  &.pastel__selection--full {
+    display: flex;
+
+    .pastel__selection__item { flex: 1; }
+  }
+
+  &.pastel__selection--pill {
+    border-radius: var(--pastel-radius-full, #{$radius-full});
+
+    .pastel__selection__item {
+      border-radius: calc(var(--pastel-radius-full, #{$radius-full}) - 3px);
+    }
+  }
+
+  &.pastel__selection--sm .pastel__selection__item {
+    padding: $space-1 $space-3;
+    font-size: $font-size-xs;
+  }
+
+  &.pastel__selection--lg .pastel__selection__item {
+    padding: $space-3 $space-6;
+    font-size: $font-size-md;
+  }
+}
+
+.pastel__selection__item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  padding: $space-2 $space-4;
+  font-family: $font-family-base;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  line-height: 1;
+  white-space: nowrap;
+  border: none;
+  border-radius: calc(var(--pastel-radius-md, #{$radius-md}) - 3px);
+  background: transparent;
+  color: var(--pastel-muted);
+  cursor: pointer;
+  transition:
+    background-color $transition-fast,
+    color            $transition-fast,
+    box-shadow       $transition-fast;
+  user-select: none;
+
+  &:hover:not([aria-pressed="true"]):not(.pastel__selection__item--active) {
+    background-color: color-mix(in srgb, var(--pastel-primary) 10%, transparent);
+    color: var(--pastel-text);
+  }
+
+  &[aria-pressed="true"],
+  &.pastel__selection__item--active {
+    background-color: var(--pastel-surface);
+    color: var(--pastel-text);
+    box-shadow: var(--pastel-shadow-sm, #{$shadow-sm});
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--pastel-border-focus);
+    outline-offset: 1px;
+  }
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+}

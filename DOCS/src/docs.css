@@ -1,0 +1,503 @@
+/* ─── PastelCSS DOCS — app-specific styles ──────────────────────────────────
+   Everything here is only for the documentation site.
+   Framework styles live in /pastel.css (served from public/).
+   ─────────────────────────────────────────────────────────────────────────── */
+
+/* ─── Smooth theme transitions ──────────────────────────────────────────────── */
+/* Applied to structural elements so theme switches feel instant but not jarring */
+*,
+*::before,
+*::after {
+  transition:
+    background-color 180ms ease,
+    border-color     180ms ease,
+    color            120ms ease;
+}
+
+/* Cancel transitions on interactive states — hovers/focus should still be snappy */
+a, button, [role="button"],
+.pastel__btn, .pastel__dropdown__option,
+.pastel__sidebar__link, .pastel__navbar__link {
+  transition:
+    background-color  120ms ease,
+    color             120ms ease,
+    border-color      120ms ease,
+    box-shadow        120ms ease,
+    opacity           120ms ease,
+    transform         120ms ease;
+}
+
+/* ─── Navbar height token ────────────────────────────────────────────────────── */
+/* Adjust this if the navbar height ever changes — used by sidebar sticky calc.  */
+:root {
+  --docs-navbar-h: 3.5rem;
+}
+
+/* ─── Docs shell layout ──────────────────────────────────────────────────────── */
+/*
+ * Key model: the PAGE itself scrolls (body scroll), not any inner overflow div.
+ * position:sticky on the sidebar requires NO overflow:hidden ancestor between
+ * the sidebar and the scroll container (body).
+ * Using overflow:hidden or overflow-y:auto on .docs-body breaks sticky entirely.
+ */
+
+.docs-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--pastel-bg);
+  color: var(--pastel-text);
+}
+
+.docs-body {
+  display: flex;
+  flex: 1;
+  /* align-items: flex-start so the sidebar only occupies its sticky viewport height,
+     not the full document height of the tallest child */
+  align-items: flex-start;
+  /* NO overflow here — any overflow on this element kills position:sticky */
+}
+
+/* Sticky sidebar — scoped to the docs layout so it doesn't affect other uses */
+.docs-body > .pastel__sidebar {
+  position: sticky;
+  top: var(--docs-navbar-h);
+  /* Fill the remaining viewport below the navbar */
+  height: calc(100vh - var(--docs-navbar-h));
+  overflow-y: auto;
+  /* flex-shrink already 0 in _sidebar.scss */
+}
+
+.docs-main {
+  flex: 1;
+  min-width: 0;
+  /* No overflow — main content flows naturally, page scroll handles it */
+  background-color: var(--pastel-bg);
+}
+
+/* ─── Footer strip ─────────────────────────────────────────────────────────── */
+/* The footer lives outside .docs-body so it appears below both sidebar+main.   */
+.docs-footer {
+  padding: 1.25rem 2rem;
+  border-top: 1.5px solid var(--pastel-border);
+  background-color: var(--pastel-surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--pastel-text-muted);
+}
+
+.docs-footer a {
+  color: var(--pastel-primary-dark);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.docs-footer a:hover {
+  text-decoration: underline;
+}
+
+.docs-footer__links {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+/* ─── Hero section ───────────────────────────────────────────────────────────── */
+
+.docs-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 5rem 2rem 4rem;
+  text-align: center;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--pastel-primary)   22%, var(--pastel-bg)),
+    color-mix(in srgb, var(--pastel-secondary) 14%, var(--pastel-bg))
+  );
+  /* Subtle noise-like border at the bottom */
+  border-bottom: 1.5px solid var(--pastel-border);
+}
+
+.docs-hero__title {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin: 0 0 1rem;
+}
+
+.docs-hero__subtitle {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  color: var(--pastel-text-muted);
+  max-width: 36rem;
+  margin: 0 auto 2.5rem;
+  line-height: 1.65;
+}
+
+.docs-hero__actions {
+  display: flex;
+  gap: 0.875rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+
+/* Theme swatch strip */
+.docs-hero__swatches {
+  display: flex;
+  gap: 0.625rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.docs-hero__swatch {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 2.5px solid transparent;
+  cursor: pointer;
+  transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease !important;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  padding: 0;
+}
+
+.docs-hero__swatch:hover {
+  transform: scale(1.2);
+}
+
+.docs-hero__swatch:focus-visible {
+  box-shadow: 0 0 0 3px var(--pastel-border-focus);
+}
+
+.docs-hero__swatch[aria-pressed="true"] {
+  border-color: var(--pastel-text);
+  transform: scale(1.15);
+}
+
+/* ─── Feature grid ───────────────────────────────────────────────────────────── */
+
+.docs-features {
+  padding: 4rem 2rem;
+  max-width: 64rem;
+  margin: 0 auto;
+}
+
+.docs-features__heading {
+  text-align: center;
+  font-size: 1.75rem;
+  color: var(--pastel-text);
+  margin-bottom: 2.5rem;
+}
+
+.docs-features__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1.25rem;
+}
+
+.docs-feature-card {
+  padding: 1.75rem 1.5rem;
+  background-color: var(--pastel-surface);
+  border: 1.5px solid var(--pastel-border);
+  border-radius: var(--pastel-radius-lg);
+  box-shadow: var(--pastel-shadow-sm);
+  transition: box-shadow 180ms ease, transform 180ms ease, border-color 180ms ease !important;
+}
+
+.docs-feature-card:hover {
+  box-shadow: var(--pastel-shadow-md);
+  transform: translateY(-2px);
+  border-color: var(--pastel-primary);
+}
+
+.docs-feature-card__icon-wrap {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--pastel-radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  margin-bottom: 1rem;
+}
+
+.docs-feature-card__title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--pastel-text);
+  margin: 0 0 0.5rem;
+}
+
+.docs-feature-card__body {
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--pastel-text-muted);
+  margin: 0;
+}
+
+/* ─── Gradient text showcase ─────────────────────────────────────────────────── */
+
+.docs-gradient-showcase {
+  padding: 3rem 2rem;
+  border-top: 1.5px solid var(--pastel-border);
+  background: color-mix(in srgb, var(--pastel-primary) 6%, var(--pastel-bg));
+  text-align: center;
+}
+
+.docs-gradient-showcase__heading {
+  font-size: 1.25rem;
+  color: var(--pastel-text-muted);
+  font-weight: 500;
+  margin: 0 0 1.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+}
+
+.docs-gradient-showcase__samples {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.docs-gradient-showcase__line {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+/* ─── Quick start section ────────────────────────────────────────────────────── */
+
+.docs-quickstart {
+  padding: 4rem 2rem;
+  max-width: 48rem;
+  margin: 0 auto;
+  border-top: 1.5px solid var(--pastel-border);
+}
+
+.docs-quickstart__heading {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--pastel-text);
+  margin: 0 0 1.5rem;
+}
+
+.docs-quickstart__block {
+  background: var(--pastel-surface-raised);
+  border: 1.5px solid var(--pastel-border);
+  border-radius: var(--pastel-radius-lg);
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+  overflow-x: auto;
+}
+
+.docs-quickstart__block pre {
+  margin: 0;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, monospace;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--pastel-text);
+}
+
+.docs-quickstart__block code {
+  color: var(--pastel-text);
+}
+
+.docs-quickstart__comment {
+  color: var(--pastel-text-muted);
+}
+
+.docs-quickstart__keyword {
+  color: var(--pastel-primary-dark);
+  font-weight: 600;
+}
+
+.docs-quickstart__attr {
+  color: var(--pastel-secondary);
+}
+
+/* ─── Prose (markdown content) ───────────────────────────────────────────────── */
+
+.pastel-docs-content {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 4rem;
+}
+
+.pastel-docs-content h1 {
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--pastel-text);
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--pastel-border);
+  margin: 0 0 2rem;
+}
+
+.pastel-docs-content h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--pastel-text);
+  margin: 2.5rem 0 1rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--pastel-border);
+}
+
+.pastel-docs-content h2:first-of-type {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.pastel-docs-content h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--pastel-text);
+  margin: 1.75rem 0 0.75rem;
+}
+
+.pastel-docs-content h4 {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--pastel-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.pastel-docs-content p {
+  color: var(--pastel-text);
+  line-height: 1.75;
+  margin: 0 0 1rem;
+}
+
+.pastel-docs-content a {
+  color: var(--pastel-primary-dark);
+  font-weight: 500;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.pastel-docs-content a:hover {
+  opacity: 0.8;
+}
+
+/* Inline code */
+.pastel-docs-content :not(pre) > code {
+  background: color-mix(in srgb, var(--pastel-primary) 14%, var(--pastel-surface-raised));
+  color: var(--pastel-text);
+  border: 1px solid color-mix(in srgb, var(--pastel-primary) 20%, var(--pastel-border));
+  padding: 0.15em 0.45em;
+  border-radius: 4px;
+  font-size: 0.875em;
+  font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+}
+
+/* Code blocks */
+.pastel-docs-content pre {
+  background: var(--pastel-surface-raised);
+  border: 1.5px solid var(--pastel-border);
+  border-left: 3px solid var(--pastel-primary);
+  border-radius: var(--pastel-radius-md);
+  padding: 1.25rem 1.5rem;
+  overflow-x: auto;
+  margin: 1.25rem 0 1.5rem;
+  line-height: 1.65;
+}
+
+.pastel-docs-content pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--pastel-text);
+  font-size: 0.875rem;
+}
+
+/* Blockquote */
+.pastel-docs-content blockquote {
+  border-left: 3px solid var(--pastel-primary);
+  margin: 1.5rem 0;
+  padding: 0.875rem 1.25rem;
+  background: color-mix(in srgb, var(--pastel-primary) 8%, var(--pastel-surface));
+  border-radius: 0 var(--pastel-radius-md) var(--pastel-radius-md) 0;
+}
+
+.pastel-docs-content blockquote p {
+  margin: 0;
+  color: var(--pastel-text-muted);
+  font-style: italic;
+}
+
+/* Tables */
+.pastel-docs-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0 1.5rem;
+  font-size: 0.875rem;
+  overflow: hidden;
+  border-radius: var(--pastel-radius-md);
+  border: 1.5px solid var(--pastel-border);
+}
+
+.pastel-docs-content th {
+  background: color-mix(in srgb, var(--pastel-primary) 10%, var(--pastel-surface-raised));
+  color: var(--pastel-text);
+  font-weight: 700;
+  padding: 0.625rem 1rem;
+  border-bottom: 2px solid var(--pastel-border);
+  text-align: left;
+}
+
+.pastel-docs-content td {
+  padding: 0.625rem 1rem;
+  border-bottom: 1px solid var(--pastel-border);
+  color: var(--pastel-text);
+  vertical-align: top;
+  line-height: 1.6;
+}
+
+.pastel-docs-content tr:last-child td {
+  border-bottom: none;
+}
+
+.pastel-docs-content tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--pastel-primary) 4%, var(--pastel-surface));
+}
+
+/* HR */
+.pastel-docs-content hr {
+  border: none;
+  border-top: 1.5px solid var(--pastel-border);
+  margin: 2rem 0;
+}
+
+/* Lists */
+.pastel-docs-content ul,
+.pastel-docs-content ol {
+  padding-left: 1.5rem;
+  color: var(--pastel-text);
+  margin: 0 0 1rem;
+}
+
+.pastel-docs-content li {
+  margin-bottom: 0.4rem;
+  line-height: 1.7;
+}
+
+.pastel-docs-content strong {
+  color: var(--pastel-text);
+  font-weight: 700;
+}
+
+.pastel-docs-content em {
+  color: var(--pastel-text-muted);
+}
